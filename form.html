@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Intake Portal — FormPulse</title>
+    <meta name="description" content="Secure client intake questionnaire portal powered by FormPulse Enterprise.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #0B0F17;
+            --bg-surface: #111827;
+            --bg-card: rgba(17, 24, 39, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-color-hover: rgba(255, 255, 255, 0.18);
+            --text-primary: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+            --primary: #6366F1;
+            --primary-hover: #4F46E5;
+            --primary-glow: rgba(99, 102, 241, 0.25);
+            --secondary: #06B6D4;
+            --accent-success: #10B981;
+            --accent-warning: #F59E0B;
+            --accent-danger: #EF4444;
+            --client-brand-accent: #6366F1;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+        }
+
+        [data-theme="light"] {
+            --bg-main: #F0F4FF;
+            --bg-surface: #FFFFFF;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --border-color-hover: rgba(0, 0, 0, 0.18);
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+            background-image: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(99, 102, 241, 0.12), transparent);
+        }
+
+        /* ── TOP STRIP ── */
+        .form-topbar {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+        }
+
+        .form-topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .form-topbar-brand svg { flex-shrink: 0; }
+        .brand-wordmark { color: var(--text-primary); font-weight: 700; }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-success);
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .pulse-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: var(--accent-success);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        /* ── MAIN LAYOUT ── */
+        .form-page-wrapper {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px 80px 20px;
+        }
+
+        /* ── STEP INDICATOR ── */
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 36px;
+        }
+
+        .step-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+        }
+
+        .step-circle {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .step-circle.active {
+            background: var(--client-brand-accent);
+            border-color: var(--client-brand-accent);
+            color: #fff;
+            box-shadow: 0 0 16px rgba(99, 102, 241, 0.5);
+        }
+
+        .step-circle.done {
+            background: var(--accent-success);
+            border-color: var(--accent-success);
+            color: #fff;
+        }
+
+        .step-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .step-label.active { color: var(--client-brand-accent); }
+        .step-label.done { color: var(--accent-success); }
+
+        .step-connector {
+            height: 2px;
+            width: 60px;
+            background: var(--border-color);
+            margin-bottom: 22px;
+            flex-shrink: 0;
+            transition: background 0.3s;
+        }
+
+        .step-connector.done { background: var(--accent-success); }
+
+        /* ── CLIENT CARD ── */
+        .client-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Brand header strip with dynamic accent */
+        .client-brand-strip {
+            padding: 28px 32px 24px 32px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, rgba(99,102,241,0.06) 0%, transparent 60%);
+        }
+
+        .client-brand-strip .org-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .client-brand-strip .org-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .client-logo-img {
+            max-height: 52px;
+            max-width: 180px;
+            object-fit: contain;
+        }
+
+        /* progress bar */
+        .brand-progress-bar {
+            height: 5px;
+            background: var(--border-color);
+            width: 100%;
+        }
+
+        .brand-progress-fill {
+            height: 100%;
+            background-color: var(--client-brand-accent);
+            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* form body */
+        .form-body {
+            padding: 32px;
+        }
+
+        .form-step-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .form-step-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .form-group { margin-bottom: 22px; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.83rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-group .q-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: rgba(99,102,241,0.15);
+            color: var(--client-brand-accent);
+            font-size: 0.7rem;
+            font-weight: 800;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-main);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--client-brand-accent);
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+        }
+
+        select.form-control {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+
+        textarea.form-control { resize: vertical; min-height: 100px; }
+
+        /* Radio & Checkbox groups */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-main);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .option-item:hover {
+            border-color: var(--client-brand-accent);
+            background: rgba(99,102,241,0.06);
+        }
+
+        .option-item input { display: none; }
+
+        .option-custom-radio {
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            flex-shrink: 0;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option-custom-check {
+            width: 20px; height: 20px;
+            border-radius: 5px;
+            border: 2px solid var(--border-color);
+            flex-shrink: 0;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option-item.selected {
+            border-color: var(--client-brand-accent);
+            background: rgba(99,102,241,0.08);
+        }
+
+        .option-item.selected .option-custom-radio {
+            border-color: var(--client-brand-accent);
+            background: var(--client-brand-accent);
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+        }
+
+        .option-item.selected .option-custom-radio::after {
+            content: '';
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        .option-item.selected .option-custom-check {
+            border-color: var(--client-brand-accent);
+            background: var(--client-brand-accent);
+        }
+
+        .option-item.selected .option-custom-check::after {
+            content: '✓';
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .option-label { font-size: 0.88rem; font-weight: 500; }
+
+        /* File upload */
+        .file-upload-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .file-upload-zone:hover, .file-upload-zone.dragover {
+            border-color: var(--client-brand-accent);
+            background: rgba(99,102,241,0.05);
+        }
+
+        .file-upload-icon {
+            font-size: 2rem;
+            color: var(--client-brand-accent);
+            margin-bottom: 10px;
+        }
+
+        .file-upload-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .file-upload-text span {
+            color: var(--client-brand-accent);
+            font-weight: 600;
+        }
+
+        .file-upload-hint {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .file-uploaded-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.25);
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            color: var(--accent-success);
+            font-weight: 600;
+        }
+
+        /* ── BOTTOM ACTIONS ── */
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 32px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-main);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-brand {
+            background: var(--client-brand-accent);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+        }
+
+        .btn-brand:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99,102,241,0.5);
+        }
+
+        .btn-brand:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--border-color-hover);
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .btn-ghost:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* ── SUCCESS SCREEN ── */
+        .success-screen {
+            text-align: center;
+            padding: 60px 32px;
+        }
+
+        .success-icon-wrapper {
+            width: 90px; height: 90px;
+            margin: 0 auto 28px auto;
+        }
+
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 2;
+            stroke: var(--accent-success);
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .checkmark-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke: var(--accent-success);
+            stroke-width: 2;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+        }
+
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+
+        .success-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .success-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .success-meta {
+            margin-top: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.2);
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-success);
+        }
+
+        /* ── LOADING SCREEN ── */
+        .loading-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            gap: 20px;
+            color: var(--text-muted);
+        }
+
+        .spinner {
+            width: 48px; height: 48px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--client-brand-accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── ERROR SCREEN ── */
+        .error-screen {
+            text-align: center;
+            padding: 60px 32px;
+        }
+
+        .error-icon { font-size: 3.5rem; margin-bottom: 20px; color: var(--accent-danger); }
+        .error-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
+        .error-subtitle { font-size: 0.88rem; color: var(--text-muted); }
+
+        /* ── TOAST ── */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast {
+            pointer-events: auto;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--client-brand-accent);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            min-width: 260px;
+            max-width: 340px;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast.success { border-left-color: var(--accent-success); }
+        .toast.danger { border-left-color: var(--accent-danger); }
+
+        @keyframes slideIn {
+            from { transform: translateX(110%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast-title { font-size: 0.85rem; font-weight: 700; }
+        .toast-desc { font-size: 0.76rem; color: var(--text-secondary); margin-top: 3px; }
+
+        /* ── FOOTER ── */
+        .form-footer {
+            text-align: center;
+            padding: 32px 20px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Responsive */
+        @media (max-width: 560px) {
+            .form-page-wrapper { padding: 16px 12px 60px 12px; }
+            .client-brand-strip { flex-direction: column; gap: 16px; text-align: center; padding: 24px 20px 20px 20px; }
+            .form-body { padding: 24px 20px; }
+            .form-actions { padding: 20px; flex-direction: column; gap: 10px; }
+            .form-actions .btn { width: 100%; justify-content: center; }
+            .step-connector { width: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <header class="form-topbar">
+        <div class="form-topbar-brand">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="8" fill="url(#fg)"/>
+                <path d="M9 16L14 21L23 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                    <linearGradient id="fg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#6366F1"/>
+                        <stop offset="1" stop-color="#06B6D4"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>Powered by <span class="brand-wordmark">FormPulse</span></span>
+        </div>
+        <div class="secure-badge">
+            <div class="pulse-dot"></div>
+            <i class="fa-solid fa-lock"></i>
+            ENCRYPTED FORM
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="form-page-wrapper">
+
+        <!-- LOADING STATE -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="spinner"></div>
+            <p>Loading your intake portal…</p>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div id="error-screen" class="error-screen hidden">
+            <div class="error-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="error-title">Portal Not Found</div>
+            <p class="error-subtitle" id="error-message">No client portal was found matching this link. Please check the URL or contact your account manager.</p>
+        </div>
+
+        <!-- FORM STATE -->
+        <div id="form-container" class="hidden">
+
+            <!-- Step Indicator -->
+            <div class="step-indicator" id="step-indicator">
+                <div class="step-node">
+                    <div class="step-circle active" id="step-circle-0">1</div>
+                    <div class="step-label active" id="step-label-0">Questions</div>
+                </div>
+                <div class="step-connector" id="connector-0"></div>
+                <div class="step-node">
+                    <div class="step-circle" id="step-circle-1">2</div>
+                    <div class="step-label" id="step-label-1">Details</div>
+                </div>
+                <div class="step-connector" id="connector-1"></div>
+                <div class="step-node">
+                    <div class="step-circle" id="step-circle-2">3</div>
+                    <div class="step-label" id="step-label-2">Confirm</div>
+                </div>
+            </div>
+
+            <!-- Client Card -->
+            <div class="client-card">
+
+                <!-- Brand Header -->
+                <div class="client-brand-strip" id="brand-strip">
+                    <div>
+                        <div class="org-name" id="client-org-name">Organization</div>
+                        <div class="org-subtitle">Secure Intake Questionnaire</div>
+                    </div>
+                    <img id="client-logo" class="client-logo-img" src="" alt="Logo" onerror="this.style.display='none'">
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="brand-progress-bar">
+                    <div class="brand-progress-fill" id="progress-fill" style="width: 33%;"></div>
+                </div>
+
+                <!-- Form Body -->
+                <div class="form-body" id="form-body">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Actions -->
+                <div class="form-actions">
+                    <button class="btn btn-ghost" id="btn-prev" disabled onclick="FormPortal.prevStep()">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <button class="btn btn-ghost" id="btn-draft" onclick="FormPortal.saveDraft()">
+                            <i class="fa-regular fa-floppy-disk"></i> Save Draft
+                        </button>
+                        <button class="btn btn-brand" id="btn-next" onclick="FormPortal.nextStep()">
+                            Next Step <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUCCESS STATE (replaces form-container) -->
+        <div id="success-screen" class="client-card hidden">
+            <div class="success-screen">
+                <div class="success-icon-wrapper">
+                    <svg viewBox="0 0 52 52">
+                        <circle class="checkmark-circle" cx="26" cy="26" r="25"/>
+                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+                <div class="success-title">Form Submitted!</div>
+                <p class="success-subtitle" id="success-org-name">
+                    Thank you! Your responses have been securely encrypted and submitted to the analytics team.
+                </p>
+                <div class="success-meta">
+                    <i class="fa-solid fa-shield-check"></i>
+                    Submission ID: <span id="submission-id">FP-000000</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="form-footer">
+        <i class="fa-solid fa-lock" style="font-size:0.8rem;"></i>
+        All responses are end-to-end encrypted &nbsp;·&nbsp; Powered by <strong>FormPulse Enterprise</strong>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+    // ────────────────────────────────────────────────
+    //  CLIENT DATABASE  (mirrors index.html data)
+    //  In a real backend this comes from an API call
+    // ────────────────────────────────────────────────
+    const CLIENT_DB = [
+        {
+            id: "CL-2026-1042",
+            name: "Apex Global Financial",
+            logo: "https://placehold.co/200x60/111827/6366F1?text=APEX+GLOBAL",
+            brandColor: "#6366F1",
+            questions: [
+                { id: "q1", label: "Primary Financial & Analytics Objective", type: "select", options: ["Predictive Capital Growth", "Risk & Hedging Audit", "Tax Compliance Optimization"] },
+                { id: "q2", label: "Estimated Annual Portfolio Turnover Rate (%)", type: "number", placeholder: "e.g. 18" },
+                { id: "q3", label: "Upload Compliance Accreditation Document", type: "file" }
+            ]
+        },
+        {
+            id: "CL-2026-1043",
+            name: "Nexa Health Systems",
+            logo: "https://placehold.co/200x60/111827/06B6D4?text=NEXA+HEALTH",
+            brandColor: "#06B6D4",
+            questions: [
+                { id: "q1", label: "Hospital Wing / Facility Identifier", type: "text", placeholder: "e.g. WING-B" },
+                { id: "q2", label: "Patient Data Encryption Compliance Level", type: "select", options: ["HIPAA Verified", "ISO 27001 Certified", "Pending Audit"] }
+            ]
+        },
+        {
+            id: "CL-2026-1044",
+            name: "Vertex Capital Partners",
+            logo: "https://placehold.co/200x60/111827/10B981?text=VERTEX+CAP",
+            brandColor: "#10B981",
+            questions: [
+                { id: "q1", label: "Target Acquisition Valuation ($M)", type: "number", placeholder: "50" },
+                { id: "q2", label: "Investment Focus Area", type: "radio", options: ["Early Stage VC", "Growth Equity", "Buyout", "Real Assets"] },
+                { id: "q3", label: "Preferred Communication Channel", type: "radio", options: ["Email", "Phone", "Secure Portal"] }
+            ]
+        },
+        {
+            id: "CL-2026-1045",
+            name: "Lumina Global Tech",
+            logo: "https://placehold.co/200x60/111827/EC4899?text=LUMINA+TECH",
+            brandColor: "#EC4899",
+            questions: [
+                { id: "q1", label: "Current ARR ($)", type: "number", placeholder: "1000000" },
+                { id: "q2", label: "Primary Product Category", type: "select", options: ["SaaS Platform", "AI/ML Infrastructure", "Developer Tools", "Enterprise Software"] },
+                { id: "q3", label: "Active Compliance Certifications", type: "checkbox", options: ["SOC2 Type II", "ISO 27001", "GDPR DPA", "HIPAA"] }
+            ]
+        }
+    ];
+
+    // ────────────────────────────────────────────────
+    //  FORM PORTAL ENGINE
+    // ────────────────────────────────────────────────
+    const FormPortal = {
+        client: null,
+        currentStep: 0,
+        totalSteps: 3,
+        answers: {},
+
+        init() {
+            const params = new URLSearchParams(window.location.search);
+            const clientId = params.get("client") || params.get("form") || params.get("id");
+
+            setTimeout(() => {
+                if (!clientId) {
+                    this.showError("No client ID in this link. Please use the full link provided by your account manager.");
+                    return;
+                }
+
+                const client = CLIENT_DB.find(c => c.id === clientId || c.id.toLowerCase() === clientId.toLowerCase());
+                if (!client) {
+                    this.showError(`No active portal found for ID: "${clientId}". The link may have expired or been deactivated.`);
+                    return;
+                }
+
+                this.client = client;
+                this.applyBrandColor(client.brandColor);
+                this.renderStep();
+                this.show("form-container");
+                this.hide("loading-screen");
+
+                document.title = `${client.name} — Intake Questionnaire`;
+            }, 800);
+        },
+
+        applyBrandColor(color) {
+            document.documentElement.style.setProperty("--client-brand-accent", color);
+        },
+
+        show(id) { document.getElementById(id)?.classList.remove("hidden"); },
+        hide(id) { document.getElementById(id)?.classList.add("hidden"); },
+
+        showError(msg) {
+            this.hide("loading-screen");
+            document.getElementById("error-message").textContent = msg;
+            this.show("error-screen");
+        },
+
+        // ── STEP RENDERING ──────────────────────────────────
+        renderStep() {
+            const step = this.currentStep;
+
+            // Update progress bar
+            const pct = ((step + 1) / this.totalSteps) * 100;
+            document.getElementById("progress-fill").style.width = pct + "%";
+
+            // Update step circles
+            for (let i = 0; i < this.totalSteps; i++) {
+                const circle = document.getElementById(`step-circle-${i}`);
+                const label  = document.getElementById(`step-label-${i}`);
+                const conn   = document.getElementById(`connector-${i}`);
+                circle.className = "step-circle " + (i < step ? "done" : i === step ? "active" : "");
+                circle.innerHTML = i < step ? '<i class="fa-solid fa-check" style="font-size:0.75rem;"></i>' : (i + 1);
+                label.className  = "step-label " + (i < step ? "done" : i === step ? "active" : "");
+                if (conn) conn.className = "step-connector " + (i < step ? "done" : "");
+            }
+
+            // Update client info
+            document.getElementById("client-org-name").textContent = this.client.name;
+            const logo = document.getElementById("client-logo");
+            logo.src = this.client.logo;
+            logo.alt = this.client.name + " logo";
+
+            // Update brand strip bg
+            const strip = document.getElementById("brand-strip");
+            strip.style.background = `linear-gradient(135deg, ${this.client.brandColor}14 0%, transparent 60%)`;
+
+            // Render body content
+            const body = document.getElementById("form-body");
+            body.innerHTML = this.buildStepHTML(step);
+
+            // Bind option clicks
+            this.bindOptionItems();
+
+            // Update buttons
+            const btnPrev = document.getElementById("btn-prev");
+            const btnNext = document.getElementById("btn-next");
+            btnPrev.disabled = step === 0;
+            btnNext.innerHTML = step === this.totalSteps - 1
+                ? '<i class="fa-solid fa-paper-plane"></i> Submit Response'
+                : 'Next Step <i class="fa-solid fa-arrow-right"></i>';
+        },
+
+        buildStepHTML(step) {
+            const client = this.client;
+            if (step === 0) {
+                return `
+                    <div class="form-step-title">Primary Questionnaire</div>
+                    <div class="form-step-subtitle">Please answer all questions as accurately as possible.</div>
+                    ${client.questions.map((q, idx) => this.buildFieldHTML(q, idx)).join("")}
+                `;
+            }
+            if (step === 1) {
+                return `
+                    <div class="form-step-title">Additional Details</div>
+                    <div class="form-step-subtitle">Provide any supplementary context or notes for the analytics team.</div>
+                    <div class="form-group">
+                        <label><span class="q-number">1</span>Data Access Parameters & Notes</label>
+                        <textarea class="form-control" id="extra-notes" rows="5" placeholder="Specify any date ranges, data filters, exclusion criteria, or specific KPIs to prioritize…">${this.answers._extra_notes || ""}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="q-number">2</span>Preferred Reporting Cadence</label>
+                        <div class="options-group" id="cadence-group">
+                            ${["Real-time Dashboard", "Weekly Email Digest", "Monthly Board Deck", "On-demand Only"].map((opt, i) => `
+                                <label class="option-item ${this.answers._cadence === opt ? 'selected' : ''}" onclick="FormPortal.selectOption(this, 'radio', '${opt}', '_cadence', document.querySelectorAll('#cadence-group .option-item'))">
+                                    <div class="option-custom-radio"></div>
+                                    <span class="option-label">${opt}</span>
+                                </label>
+                            `).join("")}
+                        </div>
+                    </div>
+                `;
+            }
+            // step 2 — review
+            return `
+                <div class="form-step-title">Review & Confirm</div>
+                <div class="form-step-subtitle">Please review your responses before submitting. You can go back to make changes.</div>
+                <div style="display:flex; flex-direction:column; gap:14px; margin-top:8px;">
+                    ${client.questions.map(q => `
+                        <div style="padding:14px 16px; background:var(--bg-main); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">${q.label}</div>
+                            <div style="font-size:0.9rem; font-weight:500; color:var(--text-primary);">
+                                ${q.type === "file"
+                                    ? (this.answers[q.id] ? '<i class="fa-solid fa-file-circle-check" style="color:var(--accent-success);"></i> ' + this.answers[q.id] : '<em style="color:var(--text-muted);">No file uploaded</em>')
+                                    : (this.answers[q.id] || '<em style="color:var(--text-muted);">Not answered</em>')
+                                }
+                            </div>
+                        </div>
+                    `).join("")}
+                    ${this.answers._extra_notes ? `
+                        <div style="padding:14px 16px; background:var(--bg-main); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Additional Notes</div>
+                            <div style="font-size:0.9rem; color:var(--text-primary);">${this.answers._extra_notes}</div>
+                        </div>
+                    ` : ""}
+                </div>
+                <div style="margin-top:20px; padding:16px; background:rgba(99,102,241,0.07); border:1px solid rgba(99,102,241,0.2); border-radius:var(--radius-md); font-size:0.83rem; color:var(--text-secondary); line-height:1.6;">
+                    <i class="fa-solid fa-shield-halved" style="color:var(--client-brand-accent); margin-right:6px;"></i>
+                    By submitting, you confirm that all data provided for <strong>${client.name}</strong> is accurate and authorised for enterprise analytics processing. Responses are AES-256 encrypted in transit and at rest.
+                </div>
+            `;
+        },
+
+        buildFieldHTML(q, idx) {
+            const num = idx + 1;
+            const saved = this.answers[q.id] || "";
+            const fieldId = `field_${q.id}`;
+
+            if (q.type === "select") {
+                return `
+                    <div class="form-group">
+                        <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
+                        <select class="form-control" id="${fieldId}" onchange="FormPortal.saveAnswer('${q.id}', this.value)">
+                            <option value="">— Select an option —</option>
+                            ${q.options.map(opt => `<option value="${opt}" ${saved === opt ? "selected" : ""}>${opt}</option>`).join("")}
+                        </select>
+                    </div>`;
+            }
+
+            if (q.type === "radio") {
+                return `
+                    <div class="form-group">
+                        <label><span class="q-number">${num}</span>${q.label}</label>
+                        <div class="options-group" id="radio_${q.id}">
+                            ${q.options.map(opt => `
+                                <label class="option-item ${saved === opt ? "selected" : ""}" onclick="FormPortal.selectOption(this, 'radio', '${opt}', '${q.id}', document.querySelectorAll('#radio_${q.id} .option-item'))">
+                                    <div class="option-custom-radio"></div>
+                                    <span class="option-label">${opt}</span>
+                                </label>
+                            `).join("")}
+                        </div>
+                    </div>`;
+            }
+
+            if (q.type === "checkbox") {
+                const savedArr = this.answers[q.id] ? this.answers[q.id].split("|") : [];
+                return `
+                    <div class="form-group">
+                        <label><span class="q-number">${num}</span>${q.label}</label>
+                        <div class="options-group" id="check_${q.id}">
+                            ${q.options.map(opt => `
+                                <label class="option-item ${savedArr.includes(opt) ? "selected" : ""}" onclick="FormPortal.toggleCheckbox(this, '${opt}', '${q.id}', document.querySelectorAll('#check_${q.id} .option-item'))">
+                                    <div class="option-custom-check"></div>
+                                    <span class="option-label">${opt}</span>
+                                </label>
+                            `).join("")}
+                        </div>
+                    </div>`;
+            }
+
+            if (q.type === "file") {
+                return `
+                    <div class="form-group">
+                        <label><span class="q-number">${num}</span>${q.label}</label>
+                        ${saved
+                            ? `<div class="file-uploaded-badge"><i class="fa-solid fa-file-circle-check"></i>${saved}</div>`
+                            : `<div class="file-upload-zone" onclick="document.getElementById('file_${q.id}').click()" id="zone_${q.id}">
+                                <div class="file-upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                <div class="file-upload-text">Drag & drop or <span>browse files</span></div>
+                                <div class="file-upload-hint">PDF, DOC, XLSX — max 25 MB</div>
+                                <input type="file" id="file_${q.id}" style="display:none" onchange="FormPortal.handleFileUpload('${q.id}', this)">
+                              </div>`
+                        }
+                    </div>`;
+            }
+
+            if (q.type === "textarea") {
+                return `
+                    <div class="form-group">
+                        <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
+                        <textarea class="form-control" id="${fieldId}" rows="4" placeholder="${q.placeholder || ''}" oninput="FormPortal.saveAnswer('${q.id}', this.value)">${saved}</textarea>
+                    </div>`;
+            }
+
+            if (q.type === "date") {
+                return `
+                    <div class="form-group">
+                        <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
+                        <input type="date" class="form-control" id="${fieldId}" value="${saved}" onchange="FormPortal.saveAnswer('${q.id}', this.value)">
+                    </div>`;
+            }
+
+            if (q.type === "phone") {
+                return `
+                    <div class="form-group">
+                        <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
+                        <input type="tel" class="form-control" id="${fieldId}" value="${saved}" placeholder="${q.placeholder || '+1 (555) 000-0000'}" oninput="FormPortal.saveAnswer('${q.id}', this.value)">
+                    </div>`;
+            }
+
+            // text / number / email / default
+            return `
+                <div class="form-group">
+                    <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
+                    <input type="${q.type}" class="form-control" id="${fieldId}" value="${saved}" placeholder="${q.placeholder || ''}" oninput="FormPortal.saveAnswer('${q.id}', this.value)">
+                </div>`;
+        },
+
+        bindOptionItems() {
+            // Already handled via inline onclick
+        },
+
+        selectOption(el, type, value, answerId, siblings) {
+            siblings.forEach(s => s.classList.remove("selected"));
+            el.classList.add("selected");
+            this.answers[answerId] = value;
+        },
+
+        toggleCheckbox(el, value, answerId, siblings) {
+            el.classList.toggle("selected");
+            const selected = [...siblings].filter(s => s.classList.contains("selected")).map(s => s.querySelector(".option-label").textContent.trim());
+            this.answers[answerId] = selected.join("|");
+        },
+
+        saveAnswer(id, value) {
+            this.answers[id] = value;
+        },
+
+        handleFileUpload(id, input) {
+            const file = input.files[0];
+            if (!file) return;
+            this.answers[id] = file.name;
+            const zone = document.getElementById(`zone_${id}`);
+            if (zone) {
+                zone.innerHTML = `<div class="file-uploaded-badge"><i class="fa-solid fa-file-circle-check"></i>${file.name}</div>`;
+                zone.onclick = null;
+            }
+            this.showToast("File Attached", file.name, "success");
+        },
+
+        // ── NAVIGATION ──────────────────────────────────────
+        prevStep() {
+            if (this.currentStep > 0) {
+                this.captureCurrentStepAnswers();
+                this.currentStep--;
+                this.renderStep();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        },
+
+        nextStep() {
+            this.captureCurrentStepAnswers();
+            if (this.currentStep < this.totalSteps - 1) {
+                this.currentStep++;
+                this.renderStep();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                this.submitForm();
+            }
+        },
+
+        captureCurrentStepAnswers() {
+            if (this.currentStep === 1) {
+                const notes = document.getElementById("extra-notes");
+                if (notes) this.answers._extra_notes = notes.value;
+            }
+        },
+
+        saveDraft() {
+            this.captureCurrentStepAnswers();
+            try {
+                localStorage.setItem(`fp_draft_${this.client.id}`, JSON.stringify(this.answers));
+                this.showToast("Draft Saved", "Your progress has been saved locally.", "success");
+            } catch(e) {
+                this.showToast("Draft Saved", "Progress stored for this session.", "success");
+            }
+        },
+
+        submitForm() {
+            const btn = document.getElementById("btn-next");
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting…';
+
+            setTimeout(() => {
+                const submissionId = "FP-" + Math.floor(100000 + Math.random() * 900000);
+                this.hide("form-container");
+                document.getElementById("success-org-name").textContent =
+                    `Thank you! Your responses for ${this.client.name} have been securely encrypted and submitted to the analytics team.`;
+                document.getElementById("submission-id").textContent = submissionId;
+                this.show("success-screen");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+
+                // Clear draft
+                try { localStorage.removeItem(`fp_draft_${this.client.id}`); } catch(e) {}
+            }, 1400);
+        },
+
+        // ── TOAST ────────────────────────────────────────────
+        showToast(title, msg, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<div class="toast-title">${title}</div><div class="toast-desc">${msg}</div>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateX(110%)";
+                toast.style.transition = "all 0.3s ease";
+                setTimeout(() => toast.remove(), 320);
+            }, 3200);
+        }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => FormPortal.init());
+    </script>
+</body>
+</html>
