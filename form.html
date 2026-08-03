@@ -929,14 +929,19 @@
 
         init() {
             const params = new URLSearchParams(window.location.search);
-            const clientId = params.get("client") || params.get("form") || params.get("id");
+            let clientId = params.get("client") || params.get("form") || params.get("id");
+
+            if (!clientId && window.location.hash) {
+                const hashMatch = window.location.hash.match(/(?:client|form)=([a-zA-Z0-9_\-]+)/);
+                if (hashMatch) clientId = hashMatch[1];
+            }
+
+            // Fallback: If no client parameter is provided, default to first active client instead of showing error
+            if (!clientId) {
+                clientId = CLIENT_DB[0].id;
+            }
 
             setTimeout(() => {
-                if (!clientId) {
-                    this.showError("No client ID specified in this link. Please use the complete link provided.");
-                    return;
-                }
-
                 // 1. Gather all clients from CLIENT_DB and localStorage
                 let allClients = [...CLIENT_DB];
                 try {
@@ -1331,6 +1336,32 @@
 
             setTimeout(() => {
                 const submissionId = "FP-" + Math.floor(100000 + Math.random() * 900000);
+
+                // Save real submission record
+                const record = {
+                    id: submissionId,
+                    clientId: this.client.id,
+                    clientName: this.client.name,
+                    submittedAt: new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }),
+                    answers: { ...this.answers },
+                    questions: this.client.questions || []
+                };
+
+                try {
+                    const storedSubs = JSON.parse(localStorage.getItem("formpulse_submissions") || "[]");
+                    storedSubs.unshift(record);
+                    localStorage.setItem("formpulse_submissions", JSON.stringify(storedSubs));
+
+                    // Update client responses count & status
+                    const storedClients = JSON.parse(localStorage.getItem("formpulse_clients") || "[]");
+                    const matchIndex = storedClients.findIndex(c => c.id === this.client.id);
+                    if (matchIndex >= 0) {
+                        storedClients[matchIndex].responsesCount = (storedClients[matchIndex].responsesCount || 0) + 1;
+                        storedClients[matchIndex].status = "Completed";
+                        localStorage.setItem("formpulse_clients", JSON.stringify(storedClients));
+                    }
+                } catch(e) {}
+
                 this.hide("form-container");
                 document.getElementById("success-org-name").textContent =
                     `Thank you! Your responses for ${this.client.name} have been securely encrypted and submitted to the account team.`;
