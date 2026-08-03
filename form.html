@@ -5,37 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Client Intake Portal — FormPulse</title>
     <meta name="description" content="Secure client intake questionnaire portal powered by FormPulse Enterprise.">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --bg-main: #0B0F17;
-            --bg-surface: #111827;
-            --bg-card: rgba(17, 24, 39, 0.85);
+            --bg-main: #070A10;
+            --bg-surface: #0F172A;
+            --bg-card: rgba(15, 23, 42, 0.75);
             --border-color: rgba(255, 255, 255, 0.08);
-            --border-color-hover: rgba(255, 255, 255, 0.18);
-            --text-primary: #F9FAFB;
-            --text-secondary: #9CA3AF;
-            --text-muted: #6B7280;
+            --border-color-hover: rgba(255, 255, 255, 0.2);
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
             --primary: #6366F1;
-            --primary-hover: #4F46E5;
-            --primary-glow: rgba(99, 102, 241, 0.25);
             --secondary: #06B6D4;
             --accent-success: #10B981;
             --accent-warning: #F59E0B;
             --accent-danger: #EF4444;
+            
+            /* Dynamic extracted logo brand theme tokens */
             --client-brand-accent: #6366F1;
-            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --radius-sm: 6px;
-            --radius-md: 10px;
-            --radius-lg: 16px;
-            --radius-xl: 24px;
-            --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+            --client-brand-glow: rgba(99, 102, 241, 0.35);
+            --client-brand-bg-light: rgba(99, 102, 241, 0.1);
+            --client-brand-border: rgba(99, 102, 241, 0.3);
+
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --shadow-lg: 0 30px 60px -12px rgba(0, 0, 0, 0.7);
         }
 
         [data-theme="light"] {
-            --bg-main: #F0F4FF;
+            --bg-main: #F1F5F9;
             --bg-surface: #FFFFFF;
-            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-card: rgba(255, 255, 255, 0.92);
             --border-color: rgba(0, 0, 0, 0.08);
             --border-color-hover: rgba(0, 0, 0, 0.18);
             --text-primary: #0F172A;
@@ -51,67 +60,89 @@
             color: var(--text-primary);
             min-height: 100vh;
             overflow-x: hidden;
-            transition: background 0.3s, color 0.3s;
-            background-image: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(99, 102, 241, 0.12), transparent);
+            transition: background 0.5s ease, color 0.3s ease;
+            position: relative;
         }
 
-        /* ── TOP STRIP ── */
+        /* ── DYNAMIC AMBIENT BACKDROP MESH ── */
+        .ambient-glow-bg {
+            position: fixed;
+            top: -240px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1000px;
+            height: 650px;
+            background: radial-gradient(circle at 50% 30%, var(--client-brand-glow), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(80px);
+            opacity: 0.85;
+            transition: background 0.8s ease;
+        }
+
+        /* ── TOP NAVIGATION BAR ── */
         .form-topbar {
-            background: var(--bg-surface);
+            background: rgba(15, 23, 42, 0.65);
             border-bottom: 1px solid var(--border-color);
-            padding: 0 24px;
-            height: 56px;
+            padding: 0 32px;
+            height: 64px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             position: sticky;
             top: 0;
             z-index: 100;
-            backdrop-filter: blur(16px);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
         }
 
         .form-topbar-brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 600;
         }
 
         .form-topbar-brand svg { flex-shrink: 0; }
-        .brand-wordmark { color: var(--text-primary); font-weight: 700; }
+        .brand-wordmark { color: var(--text-primary); font-weight: 800; letter-spacing: -0.01em; }
 
         .secure-badge {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.72rem;
+            gap: 8px;
+            font-size: 0.75rem;
             font-weight: 700;
+            letter-spacing: 0.04em;
             color: var(--accent-success);
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.25);
-            padding: 4px 10px;
-            border-radius: 20px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            padding: 6px 14px;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
         }
 
         .pulse-dot {
-            width: 7px; height: 7px;
+            width: 8px; height: 8px;
             border-radius: 50%;
             background: var(--accent-success);
-            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 10px var(--accent-success);
+            animation: pulse 1.6s infinite;
         }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.3); }
+            50% { opacity: 0.4; transform: scale(1.3); }
         }
 
-        /* ── MAIN LAYOUT ── */
+        /* ── MAIN CONTENT CONTAINER ── */
         .form-page-wrapper {
-            max-width: 720px;
+            max-width: 760px;
             margin: 0 auto;
-            padding: 40px 20px 80px 20px;
+            padding: 44px 24px 90px 24px;
+            position: relative;
+            z-index: 10;
         }
 
         /* ── STEP INDICATOR ── */
@@ -120,139 +151,181 @@
             align-items: center;
             justify-content: center;
             gap: 0;
-            margin-bottom: 36px;
+            margin-bottom: 40px;
         }
 
         .step-node {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             position: relative;
         }
 
         .step-circle {
-            width: 36px; height: 36px;
+            width: 42px; height: 42px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.8rem;
-            font-weight: 700;
-            background: var(--bg-surface);
+            font-size: 0.9rem;
+            font-weight: 800;
+            background: rgba(15, 23, 42, 0.8);
             border: 2px solid var(--border-color);
             color: var(--text-muted);
-            transition: all 0.3s;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(12px);
         }
 
         .step-circle.active {
             background: var(--client-brand-accent);
             border-color: var(--client-brand-accent);
-            color: #fff;
-            box-shadow: 0 0 16px rgba(99, 102, 241, 0.5);
+            color: #ffffff;
+            box-shadow: 0 0 24px var(--client-brand-glow);
+            transform: scale(1.08);
         }
 
         .step-circle.done {
             background: var(--accent-success);
             border-color: var(--accent-success);
-            color: #fff;
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.4);
         }
 
         .step-label {
-            font-size: 0.68rem;
-            font-weight: 600;
+            font-size: 0.74rem;
+            font-weight: 700;
             color: var(--text-muted);
             white-space: nowrap;
+            letter-spacing: 0.02em;
+            transition: color 0.3s;
         }
 
-        .step-label.active { color: var(--client-brand-accent); }
+        .step-label.active { color: var(--text-primary); font-weight: 800; }
         .step-label.done { color: var(--accent-success); }
 
         .step-connector {
-            height: 2px;
-            width: 60px;
+            height: 3px;
+            width: 80px;
             background: var(--border-color);
-            margin-bottom: 22px;
+            margin-bottom: 26px;
             flex-shrink: 0;
-            transition: background 0.3s;
+            transition: background 0.4s ease;
+            border-radius: 2px;
         }
 
         .step-connector.done { background: var(--accent-success); }
 
-        /* ── CLIENT CARD ── */
+        /* ── PREMIER CLIENT CARD ── */
         .client-card {
-            background: var(--bg-surface);
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
             border: 1px solid var(--border-color);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: var(--radius-xl);
             overflow: hidden;
-            box-shadow: var(--shadow-lg);
+            box-shadow: var(--shadow-lg), 0 0 50px var(--client-brand-glow);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Brand header strip with dynamic accent */
+        /* Dynamic Brand Header Strip */
         .client-brand-strip {
-            padding: 28px 32px 24px 32px;
+            padding: 36px 40px 30px 40px;
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: linear-gradient(135deg, rgba(99,102,241,0.06) 0%, transparent 60%);
+            background: linear-gradient(135deg, var(--client-brand-bg-light) 0%, rgba(15, 23, 42, 0.4) 100%);
+            position: relative;
+            transition: background 0.6s ease;
+        }
+
+        .client-brand-strip::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--client-brand-accent), transparent);
         }
 
         .client-brand-strip .org-name {
-            font-size: 1.4rem;
+            font-size: 1.55rem;
             font-weight: 800;
             letter-spacing: -0.02em;
+            color: var(--text-primary);
         }
 
         .client-brand-strip .org-subtitle {
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
             margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .client-logo-wrapper {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+            max-width: 220px;
         }
 
         .client-logo-img {
-            max-height: 52px;
+            max-height: 54px;
             max-width: 180px;
             object-fit: contain;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
         }
 
-        /* progress bar */
+        /* Progress Bar */
         .brand-progress-bar {
-            height: 5px;
+            height: 6px;
             background: var(--border-color);
             width: 100%;
         }
 
         .brand-progress-fill {
             height: 100%;
-            background-color: var(--client-brand-accent);
+            background: linear-gradient(90deg, var(--client-brand-accent), var(--secondary));
             transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 12px var(--client-brand-glow);
         }
 
-        /* form body */
+        /* Form Body */
         .form-body {
-            padding: 32px;
+            padding: 40px;
         }
 
         .form-step-title {
-            font-size: 1.05rem;
-            font-weight: 700;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
             margin-bottom: 6px;
+            color: var(--text-primary);
         }
 
         .form-step-subtitle {
-            font-size: 0.8rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
-            margin-bottom: 28px;
+            margin-bottom: 32px;
         }
 
-        .form-group { margin-bottom: 22px; }
+        .form-group { margin-bottom: 26px; }
 
         .form-group label {
-            display: block;
-            font-size: 0.83rem;
-            font-weight: 600;
-            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 10px;
             color: var(--text-primary);
         }
 
@@ -260,88 +333,92 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 22px; height: 22px;
+            width: 24px; height: 24px;
             border-radius: 50%;
-            background: rgba(99,102,241,0.15);
+            background: var(--client-brand-bg-light);
+            border: 1px solid var(--client-brand-border);
             color: var(--client-brand-accent);
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             font-weight: 800;
-            margin-right: 8px;
+            margin-right: 10px;
             flex-shrink: 0;
         }
 
         .form-control {
             width: 100%;
-            padding: 12px 16px;
-            background: var(--bg-main);
+            padding: 14px 18px;
+            background: rgba(7, 10, 16, 0.7);
             border: 1.5px solid var(--border-color);
             border-radius: var(--radius-md);
             color: var(--text-primary);
-            font-size: 0.9rem;
+            font-size: 0.93rem;
+            font-weight: 500;
             outline: none;
-            transition: all 0.2s;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             appearance: none;
             -webkit-appearance: none;
         }
 
         .form-control:focus {
             border-color: var(--client-brand-accent);
-            box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+            background: rgba(7, 10, 16, 0.95);
+            box-shadow: 0 0 0 4px var(--client-brand-bg-light), 0 8px 24px rgba(0,0,0,0.4);
         }
 
         select.form-control {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%2394A3B8' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 14px center;
-            padding-right: 40px;
+            background-position: right 18px center;
+            padding-right: 48px;
         }
 
-        textarea.form-control { resize: vertical; min-height: 100px; }
+        textarea.form-control { resize: vertical; min-height: 110px; line-height: 1.6; }
 
-        /* Radio & Checkbox groups */
+        /* Option Items (Radio / Checkbox Cards) */
         .options-group {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .option-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            background: var(--bg-main);
+            gap: 14px;
+            padding: 15px 20px;
+            background: rgba(7, 10, 16, 0.6);
             border: 1.5px solid var(--border-color);
             border-radius: var(--radius-md);
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             user-select: none;
         }
 
         .option-item:hover {
             border-color: var(--client-brand-accent);
-            background: rgba(99,102,241,0.06);
+            background: var(--client-brand-bg-light);
+            transform: translateY(-1px);
         }
 
         .option-item input { display: none; }
 
         .option-custom-radio {
-            width: 20px; height: 20px;
+            width: 22px; height: 22px;
             border-radius: 50%;
             border: 2px solid var(--border-color);
             flex-shrink: 0;
-            transition: all 0.2s;
+            transition: all 0.25s ease;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .option-custom-check {
-            width: 20px; height: 20px;
-            border-radius: 5px;
+            width: 22px; height: 22px;
+            border-radius: 6px;
             border: 2px solid var(--border-color);
             flex-shrink: 0;
-            transition: all 0.2s;
+            transition: all 0.25s ease;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -349,69 +426,74 @@
 
         .option-item.selected {
             border-color: var(--client-brand-accent);
-            background: rgba(99,102,241,0.08);
+            background: var(--client-brand-bg-light);
+            box-shadow: 0 4px 20px var(--client-brand-glow);
         }
 
         .option-item.selected .option-custom-radio {
             border-color: var(--client-brand-accent);
             background: var(--client-brand-accent);
-            box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+            box-shadow: 0 0 0 4px var(--client-brand-bg-light);
         }
 
         .option-item.selected .option-custom-radio::after {
             content: '';
             width: 8px; height: 8px;
             border-radius: 50%;
-            background: #fff;
+            background: #ffffff;
         }
 
         .option-item.selected .option-custom-check {
             border-color: var(--client-brand-accent);
             background: var(--client-brand-accent);
+            box-shadow: 0 0 0 4px var(--client-brand-bg-light);
         }
 
         .option-item.selected .option-custom-check::after {
             content: '✓';
-            color: #fff;
-            font-size: 0.75rem;
-            font-weight: 700;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
         }
 
-        .option-label { font-size: 0.88rem; font-weight: 500; }
+        .option-label { font-size: 0.92rem; font-weight: 600; color: var(--text-primary); }
 
-        /* File upload */
+        /* File Upload Dropzone */
         .file-upload-zone {
             border: 2px dashed var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 32px;
+            padding: 36px 24px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.2s;
+            background: rgba(7, 10, 16, 0.4);
+            transition: all 0.25s ease;
         }
 
         .file-upload-zone:hover, .file-upload-zone.dragover {
             border-color: var(--client-brand-accent);
-            background: rgba(99,102,241,0.05);
+            background: var(--client-brand-bg-light);
+            transform: scale(1.01);
         }
 
         .file-upload-icon {
-            font-size: 2rem;
+            font-size: 2.4rem;
             color: var(--client-brand-accent);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 4px 12px var(--client-brand-glow));
         }
 
         .file-upload-text {
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             color: var(--text-secondary);
         }
 
         .file-upload-text span {
             color: var(--client-brand-accent);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .file-upload-hint {
-            font-size: 0.72rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
             margin-top: 6px;
         }
@@ -419,56 +501,58 @@
         .file-uploaded-badge {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 12px 16px;
-            background: rgba(16,185,129,0.1);
-            border: 1px solid rgba(16,185,129,0.25);
+            gap: 12px;
+            padding: 14px 20px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
             border-radius: var(--radius-md);
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             color: var(--accent-success);
-            font-weight: 600;
+            font-weight: 700;
         }
 
-        /* ── BOTTOM ACTIONS ── */
+        /* ── BOTTOM ACTIONS BAR ── */
         .form-actions {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 24px 32px;
+            padding: 28px 40px;
             border-top: 1px solid var(--border-color);
-            background: var(--bg-main);
+            background: rgba(7, 10, 16, 0.5);
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 11px 22px;
+            gap: 10px;
+            padding: 13px 26px;
             border-radius: var(--radius-md);
-            font-size: 0.9rem;
-            font-weight: 600;
+            font-size: 0.93rem;
+            font-weight: 700;
             cursor: pointer;
             border: 1.5px solid transparent;
-            transition: all 0.2s;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             text-decoration: none;
         }
 
         .btn-brand {
-            background: var(--client-brand-accent);
-            color: #fff;
-            box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+            background: linear-gradient(135deg, var(--client-brand-accent), var(--secondary));
+            color: #ffffff;
+            box-shadow: 0 6px 24px var(--client-brand-glow);
+            border: none;
         }
 
         .btn-brand:hover {
-            filter: brightness(1.1);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(99,102,241,0.5);
+            filter: brightness(1.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px var(--client-brand-glow);
         }
 
         .btn-brand:disabled {
             opacity: 0.5;
             cursor: not-allowed;
             transform: none;
+            box-shadow: none;
         }
 
         .btn-ghost {
@@ -479,7 +563,7 @@
 
         .btn-ghost:hover {
             border-color: var(--border-color-hover);
-            background: var(--bg-card);
+            background: rgba(255, 255, 255, 0.05);
             color: var(--text-primary);
         }
 
@@ -491,12 +575,12 @@
         /* ── SUCCESS SCREEN ── */
         .success-screen {
             text-align: center;
-            padding: 60px 32px;
+            padding: 70px 40px;
         }
 
         .success-icon-wrapper {
-            width: 90px; height: 90px;
-            margin: 0 auto 28px auto;
+            width: 100px; height: 100px;
+            margin: 0 auto 32px auto;
         }
 
         .checkmark-circle {
@@ -513,36 +597,37 @@
             stroke-dasharray: 48;
             stroke-dashoffset: 48;
             stroke: var(--accent-success);
-            stroke-width: 2;
+            stroke-width: 2.5;
             animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
         }
 
         @keyframes stroke { 100% { stroke-dashoffset: 0; } }
 
         .success-title {
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             font-weight: 800;
-            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+            margin-bottom: 14px;
         }
 
         .success-subtitle {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--text-secondary);
-            max-width: 400px;
+            max-width: 440px;
             margin: 0 auto;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         .success-meta {
-            margin-top: 28px;
+            margin-top: 32px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            background: rgba(16,185,129,0.1);
-            border: 1px solid rgba(16,185,129,0.2);
-            border-radius: 20px;
-            font-size: 0.78rem;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            border-radius: 30px;
+            font-size: 0.82rem;
             font-weight: 700;
             color: var(--accent-success);
         }
@@ -554,16 +639,17 @@
             align-items: center;
             justify-content: center;
             min-height: 60vh;
-            gap: 20px;
+            gap: 24px;
             color: var(--text-muted);
         }
 
         .spinner {
-            width: 48px; height: 48px;
+            width: 52px; height: 52px;
             border: 3px solid var(--border-color);
             border-top-color: var(--client-brand-accent);
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
+            box-shadow: 0 0 20px var(--client-brand-glow);
         }
 
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -571,34 +657,35 @@
         /* ── ERROR SCREEN ── */
         .error-screen {
             text-align: center;
-            padding: 60px 32px;
+            padding: 70px 40px;
         }
 
-        .error-icon { font-size: 3.5rem; margin-bottom: 20px; color: var(--accent-danger); }
-        .error-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
-        .error-subtitle { font-size: 0.88rem; color: var(--text-muted); }
+        .error-icon { font-size: 3.8rem; margin-bottom: 24px; color: var(--accent-danger); }
+        .error-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 12px; }
+        .error-subtitle { font-size: 0.9rem; color: var(--text-muted); }
 
         /* ── TOAST ── */
         .toast-container {
             position: fixed;
-            bottom: 24px;
-            right: 24px;
+            bottom: 28px;
+            right: 28px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
             z-index: 1000;
             pointer-events: none;
         }
 
         .toast {
             pointer-events: auto;
-            background: var(--bg-surface);
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(16px);
             border: 1px solid var(--border-color);
             border-left: 4px solid var(--client-brand-accent);
             border-radius: var(--radius-md);
-            padding: 14px 18px;
-            min-width: 260px;
-            max-width: 340px;
+            padding: 16px 20px;
+            min-width: 280px;
+            max-width: 360px;
             box-shadow: var(--shadow-lg);
             animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -611,41 +698,45 @@
             to { transform: translateX(0); opacity: 1; }
         }
 
-        .toast-title { font-size: 0.85rem; font-weight: 700; }
-        .toast-desc { font-size: 0.76rem; color: var(--text-secondary); margin-top: 3px; }
+        .toast-title { font-size: 0.88rem; font-weight: 800; }
+        .toast-desc { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; }
 
         /* ── FOOTER ── */
         .form-footer {
             text-align: center;
-            padding: 32px 20px;
-            font-size: 0.72rem;
+            padding: 36px 24px;
+            font-size: 0.76rem;
             color: var(--text-muted);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         .hidden { display: none !important; }
 
         /* Responsive */
-        @media (max-width: 560px) {
-            .form-page-wrapper { padding: 16px 12px 60px 12px; }
-            .client-brand-strip { flex-direction: column; gap: 16px; text-align: center; padding: 24px 20px 20px 20px; }
-            .form-body { padding: 24px 20px; }
-            .form-actions { padding: 20px; flex-direction: column; gap: 10px; }
+        @media (max-width: 600px) {
+            .form-page-wrapper { padding: 20px 14px 60px 14px; }
+            .client-brand-strip { flex-direction: column; gap: 20px; text-align: center; padding: 28px 24px 24px 24px; }
+            .client-logo-wrapper { max-width: 100%; }
+            .form-body { padding: 28px 20px; }
+            .form-actions { padding: 24px 20px; flex-direction: column; gap: 12px; }
             .form-actions .btn { width: 100%; justify-content: center; }
-            .step-connector { width: 32px; }
+            .step-connector { width: 40px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- TOP BAR -->
+    <!-- DYNAMIC AMBIENT GLOW BACKDROP -->
+    <div class="ambient-glow-bg" id="ambient-glow"></div>
+
+    <!-- TOP NAVIGATION BAR -->
     <header class="form-topbar">
         <div class="form-topbar-brand">
-            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-                <rect width="32" height="32" rx="8" fill="url(#fg)"/>
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="9" fill="url(#fg)"/>
                 <path d="M9 16L14 21L23 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                 <defs>
                     <linearGradient id="fg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
@@ -658,18 +749,18 @@
         </div>
         <div class="secure-badge">
             <div class="pulse-dot"></div>
-            <i class="fa-solid fa-lock"></i>
+            <i class="fa-solid fa-shield-halved"></i>
             ENCRYPTED FORM
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT CONTAINER -->
     <div class="form-page-wrapper">
 
         <!-- LOADING STATE -->
         <div id="loading-screen" class="loading-screen">
             <div class="spinner"></div>
-            <p>Loading your intake portal…</p>
+            <p>Loading your customized intake portal…</p>
         </div>
 
         <!-- ERROR STATE -->
@@ -679,14 +770,14 @@
             <p class="error-subtitle" id="error-message">No client portal was found matching this link. Please check the URL or contact your account manager.</p>
         </div>
 
-        <!-- FORM STATE -->
+        <!-- FORM STATE CONTAINER -->
         <div id="form-container" class="hidden">
 
             <!-- Step Indicator -->
             <div class="step-indicator" id="step-indicator">
                 <div class="step-node">
                     <div class="step-circle active" id="step-circle-0">1</div>
-                    <div class="step-label active" id="step-label-0">Questions</div>
+                    <div class="step-label active" id="step-label-0">Questionnaire</div>
                 </div>
                 <div class="step-connector" id="connector-0"></div>
                 <div class="step-node">
@@ -700,16 +791,21 @@
                 </div>
             </div>
 
-            <!-- Client Card -->
-            <div class="client-card">
+            <!-- Premier Client Card -->
+            <div class="client-card" id="main-client-card">
 
-                <!-- Brand Header -->
+                <!-- Dynamic Brand Header Strip -->
                 <div class="client-brand-strip" id="brand-strip">
                     <div>
                         <div class="org-name" id="client-org-name">Organization</div>
-                        <div class="org-subtitle">Secure Intake Questionnaire</div>
+                        <div class="org-subtitle">
+                            <i class="fa-solid fa-circle-check text-success" style="font-size:0.75rem;"></i>
+                            Verified Client Intake Portal
+                        </div>
                     </div>
-                    <img id="client-logo" class="client-logo-img" src="" alt="Logo" onerror="this.style.display='none'">
+                    <div class="client-logo-wrapper" id="logo-wrapper">
+                        <img id="client-logo" class="client-logo-img" src="" alt="Logo" onerror="this.parentElement.style.display='none'">
+                    </div>
                 </div>
 
                 <!-- Progress Bar -->
@@ -719,15 +815,15 @@
 
                 <!-- Form Body -->
                 <div class="form-body" id="form-body">
-                    <!-- Rendered by JS -->
+                    <!-- Rendered dynamically by JS -->
                 </div>
 
-                <!-- Actions -->
+                <!-- Bottom Actions Bar -->
                 <div class="form-actions">
                     <button class="btn btn-ghost" id="btn-prev" disabled onclick="FormPortal.prevStep()">
                         <i class="fa-solid fa-arrow-left"></i> Previous
                     </button>
-                    <div style="display:flex; gap:10px; align-items:center;">
+                    <div style="display:flex; gap:12px; align-items:center;">
                         <button class="btn btn-ghost" id="btn-draft" onclick="FormPortal.saveDraft()">
                             <i class="fa-regular fa-floppy-disk"></i> Save Draft
                         </button>
@@ -741,7 +837,7 @@
 
         </div>
 
-        <!-- SUCCESS STATE (replaces form-container) -->
+        <!-- SUCCESS STATE -->
         <div id="success-screen" class="client-card hidden">
             <div class="success-screen">
                 <div class="success-icon-wrapper">
@@ -750,9 +846,9 @@
                         <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
                     </svg>
                 </div>
-                <div class="success-title">Form Submitted!</div>
+                <div class="success-title">Intake Submitted Successfully!</div>
                 <p class="success-subtitle" id="success-org-name">
-                    Thank you! Your responses have been securely encrypted and submitted to the analytics team.
+                    Thank you! Your responses have been securely encrypted and submitted to the account team.
                 </p>
                 <div class="success-meta">
                     <i class="fa-solid fa-shield-check"></i>
@@ -769,13 +865,12 @@
         All responses are end-to-end encrypted &nbsp;·&nbsp; Powered by <strong>FormPulse Enterprise</strong>
     </div>
 
-    <!-- TOAST -->
+    <!-- TOAST NOTIFICATIONS -->
     <div class="toast-container" id="toast-container"></div>
 
     <script>
     // ────────────────────────────────────────────────
-    //  CLIENT DATABASE  (mirrors index.html data)
-    //  In a real backend this comes from an API call
+    //  CLIENT DATABASE (Built-in fallbacks)
     // ────────────────────────────────────────────────
     const CLIENT_DB = [
         {
@@ -849,7 +944,6 @@
                     if (stored) {
                         const parsed = JSON.parse(stored);
                         if (Array.isArray(parsed) && parsed.length > 0) {
-                            // Merge created clients
                             parsed.forEach(pc => {
                                 if (!allClients.some(c => c.id === pc.id)) {
                                     allClients.push(pc);
@@ -865,7 +959,7 @@
                 // 2. Find client match
                 let client = allClients.find(c => c.id === clientId || c.id.toLowerCase() === clientId.toLowerCase());
 
-                // 3. Robust fallback: Generate dynamic client portal if opened on external device
+                // 3. Fallback: Generate dynamic client portal if opened on external device
                 if (!client) {
                     client = {
                         id: clientId,
@@ -884,16 +978,85 @@
 
                 this.client = client;
                 this.applyBrandColor(client.brandColor || "#6366F1");
+                this.setupLogoColorExtraction();
+
                 this.renderStep();
                 this.show("form-container");
                 this.hide("loading-screen");
 
                 document.title = `${client.name} — Intake Questionnaire`;
-            }, 500);
+            }, 450);
         },
 
-        applyBrandColor(color) {
-            document.documentElement.style.setProperty("--client-brand-accent", color);
+        // ── DYNAMIC LOGO COLOR EXTRACTION ENGINE ─────────────
+        setupLogoColorExtraction() {
+            const logo = document.getElementById("client-logo");
+            if (!logo) return;
+
+            logo.crossOrigin = "Anonymous";
+            logo.src = this.client.logo;
+            logo.alt = this.client.name + " logo";
+
+            logo.onload = () => {
+                this.extractColorFromLogoImage(logo);
+            };
+        },
+
+        extractColorFromLogoImage(img) {
+            try {
+                const canvas = document.createElement("canvas");
+                const ctx = canvas.getContext("2d");
+                canvas.width = img.naturalWidth || img.width || 64;
+                canvas.height = img.naturalHeight || img.height || 64;
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let rSum = 0, gSum = 0, bSum = 0, count = 0;
+
+                for (let i = 0; i < imgData.length; i += 16) {
+                    const alpha = imgData[i + 3];
+                    const pr = imgData[i];
+                    const pg = imgData[i + 1];
+                    const pb = imgData[i + 2];
+
+                    if (alpha > 150) {
+                        const brightness = (pr * 299 + pg * 587 + pb * 114) / 1000;
+                        if (brightness > 35 && brightness < 225) {
+                            rSum += pr;
+                            gSum += pg;
+                            bSum += pb;
+                            count++;
+                        }
+                    }
+                }
+
+                if (count > 0) {
+                    const r = Math.round(rSum / count);
+                    const g = Math.round(gSum / count);
+                    const b = Math.round(bSum / count);
+                    const hex = "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+                    this.applyBrandColor(hex);
+                }
+            } catch(e) {
+                // Fallback to configured color
+            }
+        },
+
+        applyBrandColor(hexColor) {
+            if (!hexColor) hexColor = "#6366F1";
+            
+            // Convert hex to rgb
+            let c = hexColor.replace("#", "");
+            if (c.length === 3) c = c.split("").map(x => x + x).join("");
+            const num = parseInt(c, 16);
+            const r = (num >> 16) & 255;
+            const g = (num >> 8) & 255;
+            const b = num & 255;
+
+            document.documentElement.style.setProperty("--client-brand-accent", hexColor);
+            document.documentElement.style.setProperty("--client-brand-glow", `rgba(${r}, ${g}, ${b}, 0.35)`);
+            document.documentElement.style.setProperty("--client-brand-bg-light", `rgba(${r}, ${g}, ${b}, 0.12)`);
+            document.documentElement.style.setProperty("--client-brand-border", `rgba(${r}, ${g}, ${b}, 0.35)`);
         },
 
         show(id) { document.getElementById(id)?.classList.remove("hidden"); },
@@ -913,33 +1076,23 @@
             const pct = ((step + 1) / this.totalSteps) * 100;
             document.getElementById("progress-fill").style.width = pct + "%";
 
-            // Update step circles
+            // Update step nodes
             for (let i = 0; i < this.totalSteps; i++) {
                 const circle = document.getElementById(`step-circle-${i}`);
                 const label  = document.getElementById(`step-label-${i}`);
                 const conn   = document.getElementById(`connector-${i}`);
                 circle.className = "step-circle " + (i < step ? "done" : i === step ? "active" : "");
-                circle.innerHTML = i < step ? '<i class="fa-solid fa-check" style="font-size:0.75rem;"></i>' : (i + 1);
+                circle.innerHTML = i < step ? '<i class="fa-solid fa-check" style="font-size:0.8rem;"></i>' : (i + 1);
                 label.className  = "step-label " + (i < step ? "done" : i === step ? "active" : "");
                 if (conn) conn.className = "step-connector " + (i < step ? "done" : "");
             }
 
             // Update client info
             document.getElementById("client-org-name").textContent = this.client.name;
-            const logo = document.getElementById("client-logo");
-            logo.src = this.client.logo;
-            logo.alt = this.client.name + " logo";
-
-            // Update brand strip bg
-            const strip = document.getElementById("brand-strip");
-            strip.style.background = `linear-gradient(135deg, ${this.client.brandColor}14 0%, transparent 60%)`;
 
             // Render body content
             const body = document.getElementById("form-body");
             body.innerHTML = this.buildStepHTML(step);
-
-            // Bind option clicks
-            this.bindOptionItems();
 
             // Update buttons
             const btnPrev = document.getElementById("btn-prev");
@@ -955,22 +1108,22 @@
             if (step === 0) {
                 return `
                     <div class="form-step-title">Primary Questionnaire</div>
-                    <div class="form-step-subtitle">Please answer all questions as accurately as possible.</div>
+                    <div class="form-step-subtitle">Please complete the required intake fields below for ${client.name}.</div>
                     ${client.questions.map((q, idx) => this.buildFieldHTML(q, idx)).join("")}
                 `;
             }
             if (step === 1) {
                 return `
-                    <div class="form-step-title">Additional Details</div>
-                    <div class="form-step-subtitle">Provide any supplementary context or notes for the analytics team.</div>
+                    <div class="form-step-title">Additional Details & Context</div>
+                    <div class="form-step-subtitle">Provide supplementary information or specific requirements for your engagement.</div>
                     <div class="form-group">
-                        <label><span class="q-number">1</span>Data Access Parameters & Notes</label>
-                        <textarea class="form-control" id="extra-notes" rows="5" placeholder="Specify any date ranges, data filters, exclusion criteria, or specific KPIs to prioritize…">${this.answers._extra_notes || ""}</textarea>
+                        <label><span class="q-number">1</span>Data Access Parameters & Custom Notes</label>
+                        <textarea class="form-control" id="extra-notes" rows="4" placeholder="Specify any date ranges, target metrics, exclusion rules, or operational constraints...">${this.answers._extra_notes || ""}</textarea>
                     </div>
                     <div class="form-group">
-                        <label><span class="q-number">2</span>Preferred Reporting Cadence</label>
+                        <label><span class="q-number">2</span>Preferred Engagement & Reporting Cadence</label>
                         <div class="options-group" id="cadence-group">
-                            ${["Real-time Dashboard", "Weekly Email Digest", "Monthly Board Deck", "On-demand Only"].map((opt, i) => `
+                            ${["Real-time Executive Dashboard", "Weekly Email Digest", "Monthly Board Deck", "On-demand Only"].map((opt) => `
                                 <label class="option-item ${this.answers._cadence === opt ? 'selected' : ''}" onclick="FormPortal.selectOption(this, 'radio', '${opt}', '_cadence', document.querySelectorAll('#cadence-group .option-item'))">
                                     <div class="option-custom-radio"></div>
                                     <span class="option-label">${opt}</span>
@@ -980,32 +1133,32 @@
                     </div>
                 `;
             }
-            // step 2 — review
+            // step 2 — review & confirm
             return `
-                <div class="form-step-title">Review & Confirm</div>
-                <div class="form-step-subtitle">Please review your responses before submitting. You can go back to make changes.</div>
-                <div style="display:flex; flex-direction:column; gap:14px; margin-top:8px;">
+                <div class="form-step-title">Review & Submit Questionnaire</div>
+                <div class="form-step-subtitle">Please verify your responses before final submission.</div>
+                <div style="display:flex; flex-direction:column; gap:16px; margin-top:8px;">
                     ${client.questions.map(q => `
-                        <div style="padding:14px 16px; background:var(--bg-main); border:1px solid var(--border-color); border-radius:var(--radius-md);">
-                            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">${q.label}</div>
-                            <div style="font-size:0.9rem; font-weight:500; color:var(--text-primary);">
+                        <div style="padding:16px 20px; background:rgba(7,10,16,0.6); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                            <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">${q.label}</div>
+                            <div style="font-size:0.95rem; font-weight:600; color:var(--text-primary);">
                                 ${q.type === "file"
-                                    ? (this.answers[q.id] ? '<i class="fa-solid fa-file-circle-check" style="color:var(--accent-success);"></i> ' + this.answers[q.id] : '<em style="color:var(--text-muted);">No file uploaded</em>')
+                                    ? (this.answers[q.id] ? '<i class="fa-solid fa-file-circle-check" style="color:var(--accent-success);"></i> ' + this.answers[q.id] : '<em style="color:var(--text-muted);">No file attached</em>')
                                     : (this.answers[q.id] || '<em style="color:var(--text-muted);">Not answered</em>')
                                 }
                             </div>
                         </div>
                     `).join("")}
                     ${this.answers._extra_notes ? `
-                        <div style="padding:14px 16px; background:var(--bg-main); border:1px solid var(--border-color); border-radius:var(--radius-md);">
-                            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Additional Notes</div>
-                            <div style="font-size:0.9rem; color:var(--text-primary);">${this.answers._extra_notes}</div>
+                        <div style="padding:16px 20px; background:rgba(7,10,16,0.6); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                            <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Additional Notes</div>
+                            <div style="font-size:0.92rem; color:var(--text-primary);">${this.answers._extra_notes}</div>
                         </div>
                     ` : ""}
                 </div>
-                <div style="margin-top:20px; padding:16px; background:rgba(99,102,241,0.07); border:1px solid rgba(99,102,241,0.2); border-radius:var(--radius-md); font-size:0.83rem; color:var(--text-secondary); line-height:1.6;">
-                    <i class="fa-solid fa-shield-halved" style="color:var(--client-brand-accent); margin-right:6px;"></i>
-                    By submitting, you confirm that all data provided for <strong>${client.name}</strong> is accurate and authorised for enterprise analytics processing. Responses are AES-256 encrypted in transit and at rest.
+                <div style="margin-top:24px; padding:18px 22px; background:var(--client-brand-bg-light); border:1px solid var(--client-brand-border); border-radius:var(--radius-md); font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">
+                    <i class="fa-solid fa-shield-halved" style="color:var(--client-brand-accent); margin-right:8px; font-size:1rem;"></i>
+                    By submitting this form, you confirm that all data provided for <strong>${client.name}</strong> is accurate. Submissions are AES-256 encrypted in transit and at rest.
                 </div>
             `;
         },
@@ -1065,8 +1218,8 @@
                             ? `<div class="file-uploaded-badge"><i class="fa-solid fa-file-circle-check"></i>${saved}</div>`
                             : `<div class="file-upload-zone" onclick="document.getElementById('file_${q.id}').click()" id="zone_${q.id}">
                                 <div class="file-upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-                                <div class="file-upload-text">Drag & drop or <span>browse files</span></div>
-                                <div class="file-upload-hint">PDF, DOC, XLSX — max 25 MB</div>
+                                <div class="file-upload-text">Drag & drop document or <span>browse files</span></div>
+                                <div class="file-upload-hint">PDF, DOCX, XLSX, JSON, CSV — max 25 MB</div>
                                 <input type="file" id="file_${q.id}" style="display:none" onchange="FormPortal.handleFileUpload('${q.id}', this)">
                               </div>`
                         }
@@ -1103,10 +1256,6 @@
                     <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
                     <input type="${q.type}" class="form-control" id="${fieldId}" value="${saved}" placeholder="${q.placeholder || ''}" oninput="FormPortal.saveAnswer('${q.id}', this.value)">
                 </div>`;
-        },
-
-        bindOptionItems() {
-            // Already handled via inline onclick
         },
 
         selectOption(el, type, value, answerId, siblings) {
@@ -1184,12 +1333,11 @@
                 const submissionId = "FP-" + Math.floor(100000 + Math.random() * 900000);
                 this.hide("form-container");
                 document.getElementById("success-org-name").textContent =
-                    `Thank you! Your responses for ${this.client.name} have been securely encrypted and submitted to the analytics team.`;
+                    `Thank you! Your responses for ${this.client.name} have been securely encrypted and submitted to the account team.`;
                 document.getElementById("submission-id").textContent = submissionId;
                 this.show("success-screen");
                 window.scrollTo({ top: 0, behavior: "smooth" });
 
-                // Clear draft
                 try { localStorage.removeItem(`fp_draft_${this.client.id}`); } catch(e) {}
             }, 1400);
         },
