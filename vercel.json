@@ -1,21 +1,9 @@
 {
   "version": 2,
-  "name": "formpulse-enterprise",
-  "routes": [
-    {
-      "src": "/form",
-      "dest": "/form.html"
-    },
-    {
-      "src": "/form.html",
-      "dest": "/form.html"
-    },
-    {
-      "src": "/form.html\\?.*",
-      "dest": "/form.html"
-    }
-  ],
+  "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/index.html" }
+    { "source": "/form.html", "destination": "/form.html" },
+    { "source": "/form", "destination": "/form.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
