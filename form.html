@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Client Intake Portal — FormPulse</title>
+    <title>Client Intake Portal — FormPulse Enterprise</title>
     <meta name="description" content="Secure client intake questionnaire portal powered by FormPulse Enterprise.">
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <!-- Google Fonts: Plus Jakarta Sans & Cairo & Readex Pro for Arabic + English Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --bg-main: #070A10;
+            --bg-main: #06090F;
             --bg-surface: #0F172A;
-            --bg-card: rgba(15, 23, 42, 0.75);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-color-hover: rgba(255, 255, 255, 0.2);
+            --bg-card: rgba(15, 23, 42, 0.85);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --border-color-hover: rgba(255, 255, 255, 0.25);
             --text-primary: #F8FAFC;
             --text-secondary: #94A3B8;
             --text-muted: #64748B;
@@ -29,28 +29,28 @@
             
             /* Dynamic extracted logo brand theme tokens */
             --client-brand-accent: #6366F1;
-            --client-brand-glow: rgba(99, 102, 241, 0.35);
-            --client-brand-bg-light: rgba(99, 102, 241, 0.1);
-            --client-brand-border: rgba(99, 102, 241, 0.3);
+            --client-brand-glow: rgba(99, 102, 241, 0.4);
+            --client-brand-bg-light: rgba(99, 102, 241, 0.12);
+            --client-brand-border: rgba(99, 102, 241, 0.35);
 
-            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-sans: 'Plus Jakarta Sans', 'Cairo', 'Readex Pro', system-ui, sans-serif;
             --radius-sm: 8px;
             --radius-md: 14px;
             --radius-lg: 20px;
             --radius-xl: 28px;
-            --shadow-lg: 0 30px 60px -12px rgba(0, 0, 0, 0.7);
+            --shadow-lg: 0 35px 70px -15px rgba(0, 0, 0, 0.75);
         }
 
         [data-theme="light"] {
-            --bg-main: #F1F5F9;
+            --bg-main: #EDF2F7;
             --bg-surface: #FFFFFF;
-            --bg-card: rgba(255, 255, 255, 0.92);
-            --border-color: rgba(0, 0, 0, 0.08);
-            --border-color-hover: rgba(0, 0, 0, 0.18);
+            --bg-card: rgba(255, 255, 255, 0.94);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --border-color-hover: rgba(0, 0, 0, 0.22);
             --text-primary: #0F172A;
-            --text-secondary: #475569;
-            --text-muted: #94A3B8;
-            --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+            --text-secondary: #334155;
+            --text-muted: #64748B;
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
@@ -60,40 +60,44 @@
             color: var(--text-primary);
             min-height: 100vh;
             overflow-x: hidden;
-            transition: background 0.5s ease, color 0.3s ease;
+            transition: background 0.4s ease, color 0.3s ease;
             position: relative;
         }
 
-        /* ── DYNAMIC AMBIENT BACKDROP MESH ── */
+        /* ── DYNAMIC AMBIENT GLOW BACKDROP ── */
         .ambient-glow-bg {
             position: fixed;
-            top: -240px;
+            top: -220px;
             left: 50%;
             transform: translateX(-50%);
-            width: 1000px;
-            height: 650px;
+            width: 1100px;
+            height: 700px;
             background: radial-gradient(circle at 50% 30%, var(--client-brand-glow), transparent 70%);
             pointer-events: none;
             z-index: 0;
-            filter: blur(80px);
-            opacity: 0.85;
+            filter: blur(90px);
+            opacity: 0.9;
             transition: background 0.8s ease;
         }
 
         /* ── TOP NAVIGATION BAR ── */
         .form-topbar {
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(15, 23, 42, 0.7);
             border-bottom: 1px solid var(--border-color);
-            padding: 0 32px;
-            height: 64px;
+            padding: 0 36px;
+            height: 66px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             position: sticky;
             top: 0;
             z-index: 100;
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+        }
+
+        [data-theme="light"] .form-topbar {
+            background: rgba(255, 255, 255, 0.8);
         }
 
         .form-topbar-brand {
@@ -101,23 +105,47 @@
             align-items: center;
             gap: 12px;
             color: var(--text-muted);
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 600;
         }
 
-        .form-topbar-brand svg { flex-shrink: 0; }
         .brand-wordmark { color: var(--text-primary); font-weight: 800; letter-spacing: -0.01em; }
+
+        .topbar-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            background: var(--client-brand-bg-light);
+            border-color: var(--client-brand-accent);
+            transform: rotate(15deg);
+        }
 
         .secure-badge {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.75rem;
-            font-weight: 700;
+            font-size: 0.76rem;
+            font-weight: 800;
             letter-spacing: 0.04em;
             color: var(--accent-success);
             background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.28);
+            border: 1px solid rgba(16, 185, 129, 0.3);
             padding: 6px 14px;
             border-radius: 30px;
             backdrop-filter: blur(8px);
@@ -127,7 +155,7 @@
             width: 8px; height: 8px;
             border-radius: 50%;
             background: var(--accent-success);
-            box-shadow: 0 0 10px var(--accent-success);
+            box-shadow: 0 0 12px var(--accent-success);
             animation: pulse 1.6s infinite;
         }
 
@@ -136,11 +164,11 @@
             50% { opacity: 0.4; transform: scale(1.3); }
         }
 
-        /* ── MAIN CONTENT CONTAINER ── */
+        /* ── MAIN LAYOUT ── */
         .form-page-wrapper {
-            max-width: 760px;
+            max-width: 820px;
             margin: 0 auto;
-            padding: 44px 24px 90px 24px;
+            padding: 40px 24px 100px 24px;
             position: relative;
             z-index: 10;
         }
@@ -151,7 +179,7 @@
             align-items: center;
             justify-content: center;
             gap: 0;
-            margin-bottom: 40px;
+            margin-bottom: 38px;
         }
 
         .step-node {
@@ -163,25 +191,27 @@
         }
 
         .step-circle {
-            width: 42px; height: 42px;
+            width: 44px; height: 44px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 800;
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(15, 23, 42, 0.85);
             border: 2px solid var(--border-color);
             color: var(--text-muted);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             backdrop-filter: blur(12px);
         }
+
+        [data-theme="light"] .step-circle { background: #FFFFFF; }
 
         .step-circle.active {
             background: var(--client-brand-accent);
             border-color: var(--client-brand-accent);
             color: #ffffff;
-            box-shadow: 0 0 24px var(--client-brand-glow);
+            box-shadow: 0 0 26px var(--client-brand-glow);
             transform: scale(1.08);
         }
 
@@ -193,7 +223,7 @@
         }
 
         .step-label {
-            font-size: 0.74rem;
+            font-size: 0.76rem;
             font-weight: 700;
             color: var(--text-muted);
             white-space: nowrap;
@@ -206,9 +236,9 @@
 
         .step-connector {
             height: 3px;
-            width: 80px;
+            width: 90px;
             background: var(--border-color);
-            margin-bottom: 26px;
+            margin-bottom: 28px;
             flex-shrink: 0;
             transition: background 0.4s ease;
             border-radius: 2px;
@@ -216,27 +246,27 @@
 
         .step-connector.done { background: var(--accent-success); }
 
-        /* ── PREMIER CLIENT CARD ── */
+        /* ── PREMIER ENTERPRISE CLIENT CARD ── */
         .client-card {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(28px) saturate(190%);
-            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            background: var(--bg-card);
+            backdrop-filter: blur(32px) saturate(200%);
+            -webkit-backdrop-filter: blur(32px) saturate(200%);
             border: 1px solid var(--border-color);
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: var(--radius-xl);
             overflow: hidden;
-            box-shadow: var(--shadow-lg), 0 0 50px var(--client-brand-glow);
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: var(--shadow-lg), 0 0 60px var(--client-brand-glow);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Dynamic Brand Header Strip */
+        /* Dynamic Brand Header Banner */
         .client-brand-strip {
-            padding: 36px 40px 30px 40px;
+            padding: 36px 44px;
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: linear-gradient(135deg, var(--client-brand-bg-light) 0%, rgba(15, 23, 42, 0.4) 100%);
+            background: linear-gradient(135deg, var(--client-brand-bg-light) 0%, rgba(15, 23, 42, 0.5) 100%);
             position: relative;
             transition: background 0.6s ease;
         }
@@ -245,44 +275,67 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--client-brand-accent), transparent);
+            height: 4px;
+            background: linear-gradient(90deg, var(--client-brand-accent), var(--secondary));
         }
 
         .client-brand-strip .org-name {
-            font-size: 1.55rem;
+            font-size: 1.7rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             color: var(--text-primary);
+            line-height: 1.2;
+            word-break: break-word;
         }
 
         .client-brand-strip .org-subtitle {
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
-            margin-top: 4px;
+            margin-top: 6px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            font-weight: 600;
         }
 
+        /* Always-visible Logo & Avatar Box */
         .client-logo-wrapper {
-            background: rgba(255, 255, 255, 0.04);
-            padding: 12px 20px;
-            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.07);
+            padding: 10px 18px;
+            border-radius: 16px;
             border: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(14px);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-            max-width: 220px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            min-width: 90px;
+            min-height: 54px;
+            flex-shrink: 0;
+        }
+
+        [data-theme="light"] .client-logo-wrapper {
+            background: rgba(0, 0, 0, 0.04);
         }
 
         .client-logo-img {
-            max-height: 54px;
-            max-width: 180px;
+            max-height: 56px;
+            max-width: 190px;
             object-fit: contain;
             filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+        }
+
+        .company-initial-badge {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            box-shadow: 0 6px 18px var(--client-brand-glow);
         }
 
         /* Progress Bar */
@@ -296,16 +349,16 @@
             height: 100%;
             background: linear-gradient(90deg, var(--client-brand-accent), var(--secondary));
             transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 0 12px var(--client-brand-glow);
+            box-shadow: 0 0 14px var(--client-brand-glow);
         }
 
         /* Form Body */
         .form-body {
-            padding: 40px;
+            padding: 44px;
         }
 
         .form-step-title {
-            font-size: 1.15rem;
+            font-size: 1.25rem;
             font-weight: 800;
             letter-spacing: -0.01em;
             margin-bottom: 6px;
@@ -313,80 +366,88 @@
         }
 
         .form-step-subtitle {
-            font-size: 0.84rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
-            margin-bottom: 32px;
+            margin-bottom: 34px;
         }
 
-        .form-group { margin-bottom: 26px; }
+        .form-group { margin-bottom: 28px; }
 
         .form-group label {
             display: flex;
             align-items: center;
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             color: var(--text-primary);
+            line-height: 1.4;
         }
 
         .form-group .q-number {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 24px; height: 24px;
+            width: 26px; height: 26px;
             border-radius: 50%;
             background: var(--client-brand-bg-light);
             border: 1px solid var(--client-brand-border);
             color: var(--client-brand-accent);
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 800;
-            margin-right: 10px;
+            margin-right: 12px;
             flex-shrink: 0;
         }
 
+        /* Form Inputs */
         .form-control {
             width: 100%;
-            padding: 14px 18px;
-            background: rgba(7, 10, 16, 0.7);
+            padding: 15px 20px;
+            background: rgba(6, 9, 15, 0.8);
             border: 1.5px solid var(--border-color);
             border-radius: var(--radius-md);
             color: var(--text-primary);
-            font-size: 0.93rem;
+            font-size: 0.96rem;
             font-weight: 500;
             outline: none;
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             appearance: none;
             -webkit-appearance: none;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        [data-theme="light"] .form-control {
+            background: #F8FAFC;
+            box-shadow: none;
         }
 
         .form-control:focus {
             border-color: var(--client-brand-accent);
-            background: rgba(7, 10, 16, 0.95);
-            box-shadow: 0 0 0 4px var(--client-brand-bg-light), 0 8px 24px rgba(0,0,0,0.4);
+            background: rgba(6, 9, 15, 0.95);
+            box-shadow: 0 0 0 4px var(--client-brand-bg-light), 0 8px 24px rgba(0,0,0,0.3);
         }
 
         select.form-control {
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%2394A3B8' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 18px center;
-            padding-right: 48px;
+            background-position: right 20px center;
+            padding-right: 50px;
         }
 
-        textarea.form-control { resize: vertical; min-height: 110px; line-height: 1.6; }
+        textarea.form-control { resize: vertical; min-height: 120px; line-height: 1.65; }
 
         /* Option Items (Radio / Checkbox Cards) */
         .options-group {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
         }
 
         .option-item {
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 15px 20px;
-            background: rgba(7, 10, 16, 0.6);
+            gap: 16px;
+            padding: 16px 22px;
+            background: rgba(6, 9, 15, 0.7);
             border: 1.5px solid var(--border-color);
             border-radius: var(--radius-md);
             cursor: pointer;
@@ -394,16 +455,19 @@
             user-select: none;
         }
 
+        [data-theme="light"] .option-item { background: #F8FAFC; }
+
         .option-item:hover {
             border-color: var(--client-brand-accent);
             background: var(--client-brand-bg-light);
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
         }
 
         .option-item input { display: none; }
 
         .option-custom-radio {
-            width: 22px; height: 22px;
+            width: 24px; height: 24px;
             border-radius: 50%;
             border: 2px solid var(--border-color);
             flex-shrink: 0;
@@ -414,8 +478,8 @@
         }
 
         .option-custom-check {
-            width: 22px; height: 22px;
-            border-radius: 6px;
+            width: 24px; height: 24px;
+            border-radius: 7px;
             border: 2px solid var(--border-color);
             flex-shrink: 0;
             transition: all 0.25s ease;
@@ -427,7 +491,7 @@
         .option-item.selected {
             border-color: var(--client-brand-accent);
             background: var(--client-brand-bg-light);
-            box-shadow: 0 4px 20px var(--client-brand-glow);
+            box-shadow: 0 6px 24px var(--client-brand-glow);
         }
 
         .option-item.selected .option-custom-radio {
@@ -438,7 +502,7 @@
 
         .option-item.selected .option-custom-radio::after {
             content: '';
-            width: 8px; height: 8px;
+            width: 9px; height: 9px;
             border-radius: 50%;
             background: #ffffff;
         }
@@ -452,20 +516,20 @@
         .option-item.selected .option-custom-check::after {
             content: '✓';
             color: #ffffff;
-            font-size: 0.8rem;
-            font-weight: 800;
+            font-size: 0.85rem;
+            font-weight: 900;
         }
 
-        .option-label { font-size: 0.92rem; font-weight: 600; color: var(--text-primary); }
+        .option-label { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
 
         /* File Upload Dropzone */
         .file-upload-zone {
             border: 2px dashed var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 36px 24px;
+            padding: 40px 24px;
             text-align: center;
             cursor: pointer;
-            background: rgba(7, 10, 16, 0.4);
+            background: rgba(6, 9, 15, 0.5);
             transition: all 0.25s ease;
         }
 
@@ -476,14 +540,14 @@
         }
 
         .file-upload-icon {
-            font-size: 2.4rem;
+            font-size: 2.6rem;
             color: var(--client-brand-accent);
             margin-bottom: 12px;
-            filter: drop-shadow(0 4px 12px var(--client-brand-glow));
+            filter: drop-shadow(0 4px 14px var(--client-brand-glow));
         }
 
         .file-upload-text {
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             color: var(--text-secondary);
         }
 
@@ -493,7 +557,7 @@
         }
 
         .file-upload-hint {
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             margin-top: 6px;
         }
@@ -502,11 +566,11 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 14px 20px;
+            padding: 16px 22px;
             background: rgba(16, 185, 129, 0.12);
             border: 1px solid rgba(16, 185, 129, 0.3);
             border-radius: var(--radius-md);
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             color: var(--accent-success);
             font-weight: 700;
         }
@@ -516,18 +580,20 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 28px 40px;
+            padding: 30px 44px;
             border-top: 1px solid var(--border-color);
-            background: rgba(7, 10, 16, 0.5);
+            background: rgba(6, 9, 15, 0.6);
         }
+
+        [data-theme="light"] .form-actions { background: rgba(0, 0, 0, 0.02); }
 
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 13px 26px;
+            padding: 14px 28px;
             border-radius: var(--radius-md);
-            font-size: 0.93rem;
+            font-size: 0.96rem;
             font-weight: 700;
             cursor: pointer;
             border: 1.5px solid transparent;
@@ -538,14 +604,14 @@
         .btn-brand {
             background: linear-gradient(135deg, var(--client-brand-accent), var(--secondary));
             color: #ffffff;
-            box-shadow: 0 6px 24px var(--client-brand-glow);
+            box-shadow: 0 6px 26px var(--client-brand-glow);
             border: none;
         }
 
         .btn-brand:hover {
             filter: brightness(1.15);
             transform: translateY(-2px);
-            box-shadow: 0 10px 32px var(--client-brand-glow);
+            box-shadow: 0 12px 34px var(--client-brand-glow);
         }
 
         .btn-brand:disabled {
@@ -563,7 +629,7 @@
 
         .btn-ghost:hover {
             border-color: var(--border-color-hover);
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.06);
             color: var(--text-primary);
         }
 
@@ -575,7 +641,7 @@
         /* ── SUCCESS SCREEN ── */
         .success-screen {
             text-align: center;
-            padding: 70px 40px;
+            padding: 70px 44px;
         }
 
         .success-icon-wrapper {
@@ -604,16 +670,16 @@
         @keyframes stroke { 100% { stroke-dashoffset: 0; } }
 
         .success-title {
-            font-size: 1.8rem;
+            font-size: 1.85rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             margin-bottom: 14px;
         }
 
         .success-subtitle {
-            font-size: 0.95rem;
+            font-size: 0.98rem;
             color: var(--text-secondary);
-            max-width: 440px;
+            max-width: 460px;
             margin: 0 auto;
             line-height: 1.65;
         }
@@ -625,9 +691,9 @@
             gap: 10px;
             padding: 12px 24px;
             background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.28);
+            border: 1px solid rgba(16, 185, 129, 0.3);
             border-radius: 30px;
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             font-weight: 700;
             color: var(--accent-success);
         }
@@ -649,7 +715,7 @@
             border-top-color: var(--client-brand-accent);
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
-            box-shadow: 0 0 20px var(--client-brand-glow);
+            box-shadow: 0 0 24px var(--client-brand-glow);
         }
 
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -657,12 +723,12 @@
         /* ── ERROR SCREEN ── */
         .error-screen {
             text-align: center;
-            padding: 70px 40px;
+            padding: 70px 44px;
         }
 
         .error-icon { font-size: 3.8rem; margin-bottom: 24px; color: var(--accent-danger); }
-        .error-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 12px; }
-        .error-subtitle { font-size: 0.9rem; color: var(--text-muted); }
+        .error-title { font-size: 1.55rem; font-weight: 800; margin-bottom: 12px; }
+        .error-subtitle { font-size: 0.92rem; color: var(--text-muted); }
 
         /* ── TOAST ── */
         .toast-container {
@@ -705,7 +771,7 @@
         .form-footer {
             text-align: center;
             padding: 36px 24px;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             display: flex;
             align-items: center;
@@ -716,10 +782,10 @@
         .hidden { display: none !important; }
 
         /* Responsive */
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             .form-page-wrapper { padding: 20px 14px 60px 14px; }
             .client-brand-strip { flex-direction: column; gap: 20px; text-align: center; padding: 28px 24px 24px 24px; }
-            .client-logo-wrapper { max-width: 100%; }
+            .client-logo-wrapper { max-width: 100%; width: 100%; }
             .form-body { padding: 28px 20px; }
             .form-actions { padding: 24px 20px; flex-direction: column; gap: 12px; }
             .form-actions .btn { width: 100%; justify-content: center; }
@@ -747,10 +813,15 @@
             </svg>
             <span>Powered by <span class="brand-wordmark">FormPulse</span></span>
         </div>
-        <div class="secure-badge">
-            <div class="pulse-dot"></div>
-            <i class="fa-solid fa-shield-halved"></i>
-            ENCRYPTED FORM
+        <div class="topbar-right-controls">
+            <button class="theme-toggle-btn" onclick="FormPortal.toggleTheme()" title="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon" id="theme-icon"></i>
+            </button>
+            <div class="secure-badge">
+                <div class="pulse-dot"></div>
+                <i class="fa-solid fa-shield-halved"></i>
+                ENCRYPTED FORM
+            </div>
         </div>
     </header>
 
@@ -760,7 +831,7 @@
         <!-- LOADING STATE -->
         <div id="loading-screen" class="loading-screen">
             <div class="spinner"></div>
-            <p>Loading your customized intake portal…</p>
+            <p>Loading your enterprise intake portal…</p>
         </div>
 
         <!-- ERROR STATE -->
@@ -791,20 +862,20 @@
                 </div>
             </div>
 
-            <!-- Premier Client Card -->
+            <!-- Premier Enterprise Client Card -->
             <div class="client-card" id="main-client-card">
 
-                <!-- Dynamic Brand Header Strip -->
+                <!-- Dynamic Brand Header Banner -->
                 <div class="client-brand-strip" id="brand-strip">
                     <div>
-                        <div class="org-name" id="client-org-name">Organization</div>
+                        <div class="org-name" id="client-org-name" dir="auto">Organization</div>
                         <div class="org-subtitle">
-                            <i class="fa-solid fa-circle-check text-success" style="font-size:0.75rem;"></i>
-                            Verified Client Intake Portal
+                            <i class="fa-solid fa-circle-check text-success" style="font-size:0.8rem; color:var(--accent-success);"></i>
+                            Verified Enterprise Client Intake Portal
                         </div>
                     </div>
                     <div class="client-logo-wrapper" id="logo-wrapper">
-                        <img id="client-logo" class="client-logo-img" src="" alt="Logo" onerror="this.parentElement.style.display='none'">
+                        <img id="client-logo" class="client-logo-img" src="" alt="Logo">
                     </div>
                 </div>
 
@@ -861,7 +932,7 @@
 
     <!-- FOOTER -->
     <div class="form-footer">
-        <i class="fa-solid fa-lock" style="font-size:0.8rem;"></i>
+        <i class="fa-solid fa-lock" style="font-size:0.85rem;"></i>
         All responses are end-to-end encrypted &nbsp;·&nbsp; Powered by <strong>FormPulse Enterprise</strong>
     </div>
 
@@ -926,6 +997,7 @@
         currentStep: 0,
         totalSteps: 3,
         answers: {},
+        theme: "dark",
 
         init() {
             const params = new URLSearchParams(window.location.search);
@@ -936,7 +1008,7 @@
                 if (hashMatch) clientId = hashMatch[1];
             }
 
-            // Fallback: If no client parameter is provided, default to first active client instead of showing error
+            // Fallback: Default to first client if no parameter provided
             if (!clientId) {
                 clientId = CLIENT_DB[0].id;
             }
@@ -969,7 +1041,7 @@
                     client = {
                         id: clientId,
                         name: `Client Intake Portal (${clientId})`,
-                        logo: "https://placehold.co/200x60/111827/6366F1?text=CLIENT+PORTAL",
+                        logo: "",
                         brandColor: "#6366F1",
                         questions: [
                             { id: "q1", label: "Organization / Company Name", type: "text", placeholder: "Enter your official company name", required: true },
@@ -983,28 +1055,64 @@
 
                 this.client = client;
                 this.applyBrandColor(client.brandColor || "#6366F1");
-                this.setupLogoColorExtraction();
+                this.setupLogoAndAvatarDisplay();
 
                 this.renderStep();
                 this.show("form-container");
                 this.hide("loading-screen");
 
                 document.title = `${client.name} — Intake Questionnaire`;
-            }, 450);
+            }, 400);
         },
 
-        // ── DYNAMIC LOGO COLOR EXTRACTION ENGINE ─────────────
-        setupLogoColorExtraction() {
-            const logo = document.getElementById("client-logo");
-            if (!logo) return;
+        toggleTheme() {
+            this.theme = this.theme === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", this.theme);
+            const icon = document.getElementById("theme-icon");
+            if (icon) {
+                icon.className = this.theme === "dark" ? "fa-solid fa-moon" : "fa-solid fa-sun";
+            }
+        },
 
-            logo.crossOrigin = "Anonymous";
-            logo.src = this.client.logo;
-            logo.alt = this.client.name + " logo";
+        // ── LOGO & AVATAR DISPLAY (GUARANTEED LOGO VISIBILITY) ──
+        setupLogoAndAvatarDisplay() {
+            const logoWrapper = document.getElementById("logo-wrapper");
+            const logoImg = document.getElementById("client-logo");
+            if (!logoWrapper || !logoImg) return;
 
-            logo.onload = () => {
-                this.extractColorFromLogoImage(logo);
-            };
+            const logoUrl = (this.client.logo || "").trim();
+
+            if (logoUrl && !logoUrl.includes("undefined")) {
+                logoWrapper.style.display = "flex";
+                logoImg.style.display = "block";
+                logoImg.crossOrigin = "Anonymous";
+                logoImg.src = logoUrl;
+                logoImg.alt = (this.client.name || "Client") + " logo";
+
+                logoImg.onload = () => {
+                    this.extractColorFromLogoImage(logoImg);
+                };
+
+                logoImg.onerror = () => {
+                    // Fallback to stylized company initial badge if image fails to load
+                    this.renderCompanyInitialBadge(logoWrapper);
+                };
+            } else {
+                this.renderCompanyInitialBadge(logoWrapper);
+            }
+        },
+
+        renderCompanyInitialBadge(wrapper) {
+            wrapper.style.display = "flex";
+            const name = (this.client.name || "Company").trim();
+            const initial = name.charAt(0).toUpperCase();
+            const color = this.client.brandColor || "#6366F1";
+
+            wrapper.innerHTML = `
+                <div class="company-initial-badge" style="background: linear-gradient(135deg, ${color}, #06B6D4);">
+                    ${initial}
+                </div>
+            `;
         },
 
         extractColorFromLogoImage(img) {
@@ -1043,14 +1151,12 @@
                     this.applyBrandColor(hex);
                 }
             } catch(e) {
-                // Fallback to configured color
+                // Fallback to brandColor
             }
         },
 
         applyBrandColor(hexColor) {
             if (!hexColor) hexColor = "#6366F1";
-            
-            // Convert hex to rgb
             let c = hexColor.replace("#", "");
             if (c.length === 3) c = c.split("").map(x => x + x).join("");
             const num = parseInt(c, 16);
@@ -1059,7 +1165,7 @@
             const b = num & 255;
 
             document.documentElement.style.setProperty("--client-brand-accent", hexColor);
-            document.documentElement.style.setProperty("--client-brand-glow", `rgba(${r}, ${g}, ${b}, 0.35)`);
+            document.documentElement.style.setProperty("--client-brand-glow", `rgba(${r}, ${g}, ${b}, 0.4)`);
             document.documentElement.style.setProperty("--client-brand-bg-light", `rgba(${r}, ${g}, ${b}, 0.12)`);
             document.documentElement.style.setProperty("--client-brand-border", `rgba(${r}, ${g}, ${b}, 0.35)`);
         },
@@ -1087,13 +1193,14 @@
                 const label  = document.getElementById(`step-label-${i}`);
                 const conn   = document.getElementById(`connector-${i}`);
                 circle.className = "step-circle " + (i < step ? "done" : i === step ? "active" : "");
-                circle.innerHTML = i < step ? '<i class="fa-solid fa-check" style="font-size:0.8rem;"></i>' : (i + 1);
+                circle.innerHTML = i < step ? '<i class="fa-solid fa-check" style="font-size:0.85rem;"></i>' : (i + 1);
                 label.className  = "step-label " + (i < step ? "done" : i === step ? "active" : "");
                 if (conn) conn.className = "step-connector " + (i < step ? "done" : "");
             }
 
             // Update client info
-            document.getElementById("client-org-name").textContent = this.client.name;
+            const nameEl = document.getElementById("client-org-name");
+            nameEl.textContent = this.client.name;
 
             // Render body content
             const body = document.getElementById("form-body");
@@ -1112,8 +1219,8 @@
             const client = this.client;
             if (step === 0) {
                 return `
-                    <div class="form-step-title">Primary Questionnaire</div>
-                    <div class="form-step-subtitle">Please complete the required intake fields below for ${client.name}.</div>
+                    <div class="form-step-title">Primary Intake Questionnaire</div>
+                    <div class="form-step-subtitle">Please complete the required intake fields below for <strong style="color:var(--text-primary);">${client.name}</strong>.</div>
                     ${client.questions.map((q, idx) => this.buildFieldHTML(q, idx)).join("")}
                 `;
             }
@@ -1123,7 +1230,7 @@
                     <div class="form-step-subtitle">Provide supplementary information or specific requirements for your engagement.</div>
                     <div class="form-group">
                         <label><span class="q-number">1</span>Data Access Parameters & Custom Notes</label>
-                        <textarea class="form-control" id="extra-notes" rows="4" placeholder="Specify any date ranges, target metrics, exclusion rules, or operational constraints...">${this.answers._extra_notes || ""}</textarea>
+                        <textarea class="form-control" id="extra-notes" rows="4" placeholder="Specify any date ranges, target metrics, exclusion rules, or operational constraints..." dir="auto">${this.answers._extra_notes || ""}</textarea>
                     </div>
                     <div class="form-group">
                         <label><span class="q-number">2</span>Preferred Engagement & Reporting Cadence</label>
@@ -1131,7 +1238,7 @@
                             ${["Real-time Executive Dashboard", "Weekly Email Digest", "Monthly Board Deck", "On-demand Only"].map((opt) => `
                                 <label class="option-item ${this.answers._cadence === opt ? 'selected' : ''}" onclick="FormPortal.selectOption(this, 'radio', '${opt}', '_cadence', document.querySelectorAll('#cadence-group .option-item'))">
                                     <div class="option-custom-radio"></div>
-                                    <span class="option-label">${opt}</span>
+                                    <span class="option-label" dir="auto">${opt}</span>
                                 </label>
                             `).join("")}
                         </div>
@@ -1144,9 +1251,9 @@
                 <div class="form-step-subtitle">Please verify your responses before final submission.</div>
                 <div style="display:flex; flex-direction:column; gap:16px; margin-top:8px;">
                     ${client.questions.map(q => `
-                        <div style="padding:16px 20px; background:rgba(7,10,16,0.6); border:1px solid var(--border-color); border-radius:var(--radius-md);">
-                            <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">${q.label}</div>
-                            <div style="font-size:0.95rem; font-weight:600; color:var(--text-primary);">
+                        <div style="padding:16px 22px; background:rgba(6,9,15,0.6); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                            <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;" dir="auto">${q.label}</div>
+                            <div style="font-size:0.96rem; font-weight:600; color:var(--text-primary);" dir="auto">
                                 ${q.type === "file"
                                     ? (this.answers[q.id] ? '<i class="fa-solid fa-file-circle-check" style="color:var(--accent-success);"></i> ' + this.answers[q.id] : '<em style="color:var(--text-muted);">No file attached</em>')
                                     : (this.answers[q.id] || '<em style="color:var(--text-muted);">Not answered</em>')
@@ -1155,15 +1262,15 @@
                         </div>
                     `).join("")}
                     ${this.answers._extra_notes ? `
-                        <div style="padding:16px 20px; background:rgba(7,10,16,0.6); border:1px solid var(--border-color); border-radius:var(--radius-md);">
-                            <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Additional Notes</div>
-                            <div style="font-size:0.92rem; color:var(--text-primary);">${this.answers._extra_notes}</div>
+                        <div style="padding:16px 22px; background:rgba(6,9,15,0.6); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                            <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Additional Notes</div>
+                            <div style="font-size:0.95rem; color:var(--text-primary);" dir="auto">${this.answers._extra_notes}</div>
                         </div>
                     ` : ""}
                 </div>
-                <div style="margin-top:24px; padding:18px 22px; background:var(--client-brand-bg-light); border:1px solid var(--client-brand-border); border-radius:var(--radius-md); font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">
-                    <i class="fa-solid fa-shield-halved" style="color:var(--client-brand-accent); margin-right:8px; font-size:1rem;"></i>
-                    By submitting this form, you confirm that all data provided for <strong>${client.name}</strong> is accurate. Submissions are AES-256 encrypted in transit and at rest.
+                <div style="margin-top:28px; padding:20px 24px; background:var(--client-brand-bg-light); border:1px solid var(--client-brand-border); border-radius:var(--radius-md); font-size:0.88rem; color:var(--text-secondary); line-height:1.65;">
+                    <i class="fa-solid fa-shield-halved" style="color:var(--client-brand-accent); margin-right:8px; font-size:1.1rem;"></i>
+                    By submitting this form, you confirm that all data provided for <strong style="color:var(--text-primary);">${client.name}</strong> is accurate. Submissions are AES-256 encrypted in transit and at rest.
                 </div>
             `;
         },
@@ -1176,8 +1283,8 @@
             if (q.type === "select") {
                 return `
                     <div class="form-group">
-                        <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
-                        <select class="form-control" id="${fieldId}" onchange="FormPortal.saveAnswer('${q.id}', this.value)">
+                        <label for="${fieldId}"><span class="q-number">${num}</span><span dir="auto">${q.label}</span></label>
+                        <select class="form-control" id="${fieldId}" onchange="FormPortal.saveAnswer('${q.id}', this.value)" dir="auto">
                             <option value="">— Select an option —</option>
                             ${q.options.map(opt => `<option value="${opt}" ${saved === opt ? "selected" : ""}>${opt}</option>`).join("")}
                         </select>
@@ -1187,12 +1294,12 @@
             if (q.type === "radio") {
                 return `
                     <div class="form-group">
-                        <label><span class="q-number">${num}</span>${q.label}</label>
+                        <label><span class="q-number">${num}</span><span dir="auto">${q.label}</span></label>
                         <div class="options-group" id="radio_${q.id}">
                             ${q.options.map(opt => `
                                 <label class="option-item ${saved === opt ? "selected" : ""}" onclick="FormPortal.selectOption(this, 'radio', '${opt}', '${q.id}', document.querySelectorAll('#radio_${q.id} .option-item'))">
                                     <div class="option-custom-radio"></div>
-                                    <span class="option-label">${opt}</span>
+                                    <span class="option-label" dir="auto">${opt}</span>
                                 </label>
                             `).join("")}
                         </div>
@@ -1203,12 +1310,12 @@
                 const savedArr = this.answers[q.id] ? this.answers[q.id].split("|") : [];
                 return `
                     <div class="form-group">
-                        <label><span class="q-number">${num}</span>${q.label}</label>
+                        <label><span class="q-number">${num}</span><span dir="auto">${q.label}</span></label>
                         <div class="options-group" id="check_${q.id}">
                             ${q.options.map(opt => `
                                 <label class="option-item ${savedArr.includes(opt) ? "selected" : ""}" onclick="FormPortal.toggleCheckbox(this, '${opt}', '${q.id}', document.querySelectorAll('#check_${q.id} .option-item'))">
                                     <div class="option-custom-check"></div>
-                                    <span class="option-label">${opt}</span>
+                                    <span class="option-label" dir="auto">${opt}</span>
                                 </label>
                             `).join("")}
                         </div>
@@ -1218,7 +1325,7 @@
             if (q.type === "file") {
                 return `
                     <div class="form-group">
-                        <label><span class="q-number">${num}</span>${q.label}</label>
+                        <label><span class="q-number">${num}</span><span dir="auto">${q.label}</span></label>
                         ${saved
                             ? `<div class="file-uploaded-badge"><i class="fa-solid fa-file-circle-check"></i>${saved}</div>`
                             : `<div class="file-upload-zone" onclick="document.getElementById('file_${q.id}').click()" id="zone_${q.id}">
@@ -1234,15 +1341,15 @@
             if (q.type === "textarea") {
                 return `
                     <div class="form-group">
-                        <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
-                        <textarea class="form-control" id="${fieldId}" rows="4" placeholder="${q.placeholder || ''}" oninput="FormPortal.saveAnswer('${q.id}', this.value)">${saved}</textarea>
+                        <label for="${fieldId}"><span class="q-number">${num}</span><span dir="auto">${q.label}</span></label>
+                        <textarea class="form-control" id="${fieldId}" rows="4" placeholder="${q.placeholder || ''}" oninput="FormPortal.saveAnswer('${q.id}', this.value)" dir="auto">${saved}</textarea>
                     </div>`;
             }
 
             if (q.type === "date") {
                 return `
                     <div class="form-group">
-                        <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
+                        <label for="${fieldId}"><span class="q-number">${num}</span><span dir="auto">${q.label}</span></label>
                         <input type="date" class="form-control" id="${fieldId}" value="${saved}" onchange="FormPortal.saveAnswer('${q.id}', this.value)">
                     </div>`;
             }
@@ -1250,16 +1357,16 @@
             if (q.type === "phone") {
                 return `
                     <div class="form-group">
-                        <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
-                        <input type="tel" class="form-control" id="${fieldId}" value="${saved}" placeholder="${q.placeholder || '+1 (555) 000-0000'}" oninput="FormPortal.saveAnswer('${q.id}', this.value)">
+                        <label for="${fieldId}"><span class="q-number">${num}</span><span dir="auto">${q.label}</span></label>
+                        <input type="tel" class="form-control" id="${fieldId}" value="${saved}" placeholder="${q.placeholder || '+1 (555) 000-0000'}" oninput="FormPortal.saveAnswer('${q.id}', this.value)" dir="auto">
                     </div>`;
             }
 
             // text / number / email / default
             return `
                 <div class="form-group">
-                    <label for="${fieldId}"><span class="q-number">${num}</span>${q.label}</label>
-                    <input type="${q.type}" class="form-control" id="${fieldId}" value="${saved}" placeholder="${q.placeholder || ''}" oninput="FormPortal.saveAnswer('${q.id}', this.value)">
+                    <label for="${fieldId}"><span class="q-number">${num}</span><span dir="auto">${q.label}</span></label>
+                    <input type="${q.type}" class="form-control" id="${fieldId}" value="${saved}" placeholder="${q.placeholder || ''}" oninput="FormPortal.saveAnswer('${q.id}', this.value)" dir="auto">
                 </div>`;
         },
 
