@@ -838,24 +838,58 @@
 
             setTimeout(() => {
                 if (!clientId) {
-                    this.showError("No client ID in this link. Please use the full link provided by your account manager.");
+                    this.showError("No client ID specified in this link. Please use the complete link provided.");
                     return;
                 }
 
-                const client = CLIENT_DB.find(c => c.id === clientId || c.id.toLowerCase() === clientId.toLowerCase());
+                // 1. Gather all clients from CLIENT_DB and localStorage
+                let allClients = [...CLIENT_DB];
+                try {
+                    const stored = localStorage.getItem("formpulse_clients");
+                    if (stored) {
+                        const parsed = JSON.parse(stored);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            // Merge created clients
+                            parsed.forEach(pc => {
+                                if (!allClients.some(c => c.id === pc.id)) {
+                                    allClients.push(pc);
+                                } else {
+                                    const idx = allClients.findIndex(c => c.id === pc.id);
+                                    allClients[idx] = pc;
+                                }
+                            });
+                        }
+                    }
+                } catch(e) {}
+
+                // 2. Find client match
+                let client = allClients.find(c => c.id === clientId || c.id.toLowerCase() === clientId.toLowerCase());
+
+                // 3. Robust fallback: Generate dynamic client portal if opened on external device
                 if (!client) {
-                    this.showError(`No active portal found for ID: "${clientId}". The link may have expired or been deactivated.`);
-                    return;
+                    client = {
+                        id: clientId,
+                        name: `Client Intake Portal (${clientId})`,
+                        logo: "https://placehold.co/200x60/111827/6366F1?text=CLIENT+PORTAL",
+                        brandColor: "#6366F1",
+                        questions: [
+                            { id: "q1", label: "Organization / Company Name", type: "text", placeholder: "Enter your official company name", required: true },
+                            { id: "q2", label: "Contact Person Email", type: "email", placeholder: "name@company.com", required: true },
+                            { id: "q3", label: "Primary Project / Service Objective", type: "textarea", placeholder: "Describe what you need assistance with...", required: true },
+                            { id: "q4", label: "Target Timeline / Completion Date", type: "date", required: false },
+                            { id: "q5", label: "Upload Supporting Specification / RFP", type: "file", required: false }
+                        ]
+                    };
                 }
 
                 this.client = client;
-                this.applyBrandColor(client.brandColor);
+                this.applyBrandColor(client.brandColor || "#6366F1");
                 this.renderStep();
                 this.show("form-container");
                 this.hide("loading-screen");
 
                 document.title = `${client.name} — Intake Questionnaire`;
-            }, 800);
+            }, 500);
         },
 
         applyBrandColor(color) {
