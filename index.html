@@ -2144,6 +2144,15 @@
             deleteTargetId: null,
 
             init() {
+                const storedClients = localStorage.getItem("formpulse_clients");
+                if (storedClients) {
+                    try {
+                        const parsed = JSON.parse(storedClients);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            this.clients = parsed;
+                        }
+                    } catch(e) {}
+                }
                 this.bindGlobalEvents();
                 this.renderDashboard();
                 this.renderClientDirectory();
@@ -2151,6 +2160,12 @@
                 this.renderNotifications();
                 this.initChartEngine();
                 this.checkInitialURLRouting();
+            },
+
+            saveClientsToStorage() {
+                try {
+                    localStorage.setItem("formpulse_clients", JSON.stringify(this.clients));
+                } catch(e) {}
             },
 
             checkInitialURLRouting() {
@@ -2585,6 +2600,7 @@
                 };
 
                 this.clients.unshift(newClient);
+                this.saveClientsToStorage();
                 this.activePortal.client = newClient;
                 this.activePortal.currentStep = 0;
                 this.activePortal.answers = {};
