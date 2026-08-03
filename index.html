@@ -2591,16 +2591,19 @@
 
             handlePublishPortal() {
                 const newId = `CL-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+                const clientName = this.draftClient.name || "Enterprise Portal";
+                const defaultLogo = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="50" viewBox="0 0 180 50"><rect width="180" height="50" rx="10" fill="%231E293B"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="%23F8FAFC" font-family="sans-serif" font-weight="bold" font-size="15">${encodeURIComponent(clientName.substring(0, 16))}</text></svg>`;
+
                 const newClient = {
                     id: newId,
-                    name: this.draftClient.name,
-                    logo: this.draftClient.logo,
-                    brandColor: this.draftClient.brandColor,
+                    name: clientName,
+                    logo: this.draftClient.logo || defaultLogo,
+                    brandColor: this.draftClient.brandColor || "#6366F1",
                     questionsFile: this.draftClient.questionsFile || "custom_schema.json",
                     status: "Active",
                     responsesCount: 0,
                     createdDate: new Date().toISOString().split("T")[0],
-                    questions: this.draftClient.questions
+                    questions: this.draftClient.questions || []
                 };
 
                 this.clients.unshift(newClient);
