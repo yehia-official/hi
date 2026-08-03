@@ -1,63 +1,74 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Client Form Management System — FormPulse Enterprise</title>
+    <title>Impact L&D — FormPulse Enterprise Platform</title>
     <!-- FontAwesome for Enterprise Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,300&display=swap" rel="stylesheet">
     <style>
+        /* ── IMPACT L&D BRAND SYSTEM ── */
         :root {
-            --bg-main: #070A10;
-            --bg-surface: #0F172A;
-            --bg-card: rgba(15, 23, 42, 0.75);
-            --bg-card-hover: rgba(30, 41, 59, 0.85);
-            --bg-glass: rgba(15, 23, 42, 0.65);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-color-hover: rgba(255, 255, 255, 0.18);
-            
-            --text-primary: #F8FAFC;
-            --text-secondary: #94A3B8;
-            --text-muted: #64748B;
-            
-            --primary: #6366F1;
-            --primary-hover: #4F46E5;
-            --primary-glow: rgba(99, 102, 241, 0.35);
-            --secondary: #06B6D4;
+            /* Light theme is now default — white & clean */
+            --bg-main: #F4F6FA;
+            --bg-surface: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F0F4F8;
+            --bg-glass: rgba(255, 255, 255, 0.92);
+            --border-color: #E2E8F0;
+            --border-color-hover: #CBD5E1;
+
+            --text-primary: #0B1E3D;
+            --text-secondary: #4A5F7A;
+            --text-muted: #8A9BB0;
+
+            /* Impact brand colors: Deep Navy + Cyan */
+            --primary: #0B1E3D;
+            --primary-hover: #162D56;
+            --primary-glow: rgba(11, 30, 61, 0.2);
+            --secondary: #00B4D8;
             --accent-success: #10B981;
             --accent-warning: #F59E0B;
             --accent-danger: #EF4444;
+            --accent-cyan: #00B4D8;
+            --accent-cyan-glow: rgba(0, 180, 216, 0.25);
+            --accent-cyan-light: rgba(0, 180, 216, 0.08);
+            --accent-cyan-border: rgba(0, 180, 216, 0.3);
 
-            --client-brand-accent: #6366F1;
+            --client-brand-accent: #0B1E3D;
 
-            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            
-            --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-xl: 28px;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
-            --glass-backdrop: blur(20px) saturate(180%);
-            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-            --shadow-glow: 0 0 30px var(--primary-glow);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 22px;
+
+            --glass-backdrop: blur(16px) saturate(180%);
+            --shadow-sm: 0 1px 3px rgba(11, 30, 61, 0.08), 0 1px 2px rgba(11, 30, 61, 0.04);
+            --shadow-md: 0 4px 12px rgba(11, 30, 61, 0.1), 0 2px 4px rgba(11, 30, 61, 0.06);
+            --shadow-lg: 0 10px 30px rgba(11, 30, 61, 0.12), 0 4px 8px rgba(11, 30, 61, 0.06);
+            --shadow-glow: 0 0 24px var(--accent-cyan-glow);
         }
 
-        [data-theme="light"] {
-            --bg-main: #F8FAFC;
-            --bg-surface: #FFFFFF;
-            --bg-card: rgba(255, 255, 255, 0.9);
-            --bg-card-hover: #F1F5F9;
-            --bg-glass: rgba(255, 255, 255, 0.85);
-            --border-color: rgba(0, 0, 0, 0.08);
-            --border-color-hover: rgba(0, 0, 0, 0.18);
-            --text-primary: #0F172A;
-            --text-secondary: #475569;
-            --text-muted: #94A3B8;
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+        /* Dark override (kept for toggle support) */
+        [data-theme="dark"] {
+            --bg-main: #070D1A;
+            --bg-surface: #0B1629;
+            --bg-card: rgba(11, 22, 41, 0.85);
+            --bg-card-hover: rgba(22, 45, 86, 0.7);
+            --bg-glass: rgba(11, 22, 41, 0.7);
+            --border-color: rgba(0, 180, 216, 0.12);
+            --border-color-hover: rgba(0, 180, 216, 0.25);
+            --text-primary: #E8F0FA;
+            --text-secondary: #7A9BBF;
+            --text-muted: #4A6080;
+            --primary-glow: rgba(0, 180, 216, 0.3);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
 
         * {
@@ -182,7 +193,7 @@
         }
 
         .nav-item.active {
-            background: rgba(99, 102, 241, 0.14);
+            background: rgba(0, 180, 216, 0.1);
             color: var(--primary);
             font-weight: 600;
         }
@@ -194,7 +205,7 @@
             top: 6px;
             bottom: 6px;
             width: 3px;
-            background: var(--primary);
+            background: linear-gradient(180deg, var(--secondary), var(--primary));
             border-radius: 0 4px 4px 0;
         }
 
@@ -227,14 +238,14 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #6366F1, #A855F7);
+            background: linear-gradient(135deg, #0B1E3D, #00B4D8);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 0.85rem;
             font-weight: 700;
             color: #fff;
-            box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+            box-shadow: 0 0 14px rgba(0, 180, 216, 0.35);
         }
 
         .user-info {
@@ -487,15 +498,15 @@
         }
 
         .btn-primary {
-            background-color: var(--primary);
+            background: linear-gradient(135deg, #0B1E3D, #1A3A6B);
             color: #ffffff;
-            box-shadow: 0 4px 14px var(--primary-glow);
+            box-shadow: 0 4px 14px rgba(11, 30, 61, 0.3);
         }
 
         .btn-primary:hover {
-            background-color: var(--primary-hover);
+            background: linear-gradient(135deg, #162D56, #00B4D8);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px var(--primary-glow);
+            box-shadow: 0 6px 20px rgba(0, 180, 216, 0.35);
         }
 
         .btn-secondary {
@@ -568,19 +579,20 @@
         }
 
         .stat-card {
-            background: var(--bg-glass);
-            backdrop-filter: var(--glass-backdrop);
+            background: var(--bg-surface);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             padding: 22px;
             position: relative;
             overflow: hidden;
-            transition: transform 0.2s, border-color 0.2s;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            box-shadow: var(--shadow-sm);
         }
 
         .stat-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--primary-glow);
+            transform: translateY(-3px);
+            border-color: var(--accent-cyan-border);
+            box-shadow: var(--shadow-md), 0 0 20px var(--accent-cyan-glow);
         }
 
         .stat-header {
@@ -759,9 +771,9 @@
             font-weight: 700;
         }
 
-        .status-pill.active { background: rgba(16, 185, 129, 0.15); color: var(--accent-success); border: 1px solid rgba(16, 185, 129, 0.3); }
-        .status-pill.pending { background: rgba(245, 158, 11, 0.15); color: var(--accent-warning); border: 1px solid rgba(245, 158, 11, 0.3); }
-        .status-pill.completed { background: rgba(99, 102, 241, 0.15); color: var(--primary); border: 1px solid rgba(99, 102, 241, 0.3); }
+        .status-pill.active { background: rgba(16, 185, 129, 0.1); color: #059669; border: 1px solid rgba(16, 185, 129, 0.25); }
+        .status-pill.pending { background: rgba(245, 158, 11, 0.1); color: #D97706; border: 1px solid rgba(245, 158, 11, 0.25); }
+        .status-pill.completed { background: rgba(0, 180, 216, 0.1); color: #0090B8; border: 1px solid rgba(0, 180, 216, 0.25); }
 
         /* Form Controls */
         .form-group {
